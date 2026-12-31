@@ -92,7 +92,7 @@ button:focus-visible{outline:3px solid #fff}
 <button id="install">📲 I-install ang App</button>
 <p id="insthelp" class="info" hidden></p>
 <button id="dev">👨‍💻 About the Developer</button>
-<p id="devinfo" class="info" hidden><b>Daryl Gilo</b><br>BS Information Technology<br>Developer of Pikul Ball</p>
+<p id="devinfo" class="info" hidden><b>Daryl Gilo</b><br>BS Information Technology<br>Capul N. Samar</p>
 <p id="help" hidden>I-drag o arrow keys para gumalaw. Kusang papalo kapag abot mo ang bola. Kusang pinipili ang drive, lob o dink. Mag-tap o Space para mag-serve. Unahan sa 11, lamang ng 2.</p></div>
 </div>
 <div id="say" aria-live="polite" hidden></div>
@@ -378,7 +378,8 @@ function decorate(p,[,col,SK,hc,hair,tag,fem],saya){
   if(fem){[-.2,.2].forEach(x=>put(.03,0xffd54f,x,.08,0))}
  const nose=put(.032,SK,0,.108,-.19);const N=FACE[CH.findIndex(q=>q[5]==tag)][7];nose.scale.set(.55*N,.75,.65*N);
  if(tag=='kulangot'){const k=put(.012,0x8a9a3b,.016,.086,-.207);k.scale.set(1,.8,.7);k.material.roughness=.2;const k2=put(.007,0x748a2c,.022,.079,-.207);k2.scale.set(.8,1.3,.7);k2.material.roughness=.2}
- if(tag=='sipon')[0,1,2].forEach(i=>put(.022-i*.003,0xb2ff59,.03,.07-i*.045,-.21));
+ if(tag=='sipon'){p.sipon=[-.014,.016].map(x=>{const g=new THREE.Group();g.position.set(x,.092,-.208);H.add(g);
+  const basa={transparent:true,opacity:.88,emissive:0x2a3a10},hibla=mesh(new THREE.CylinderGeometry(.0065,.0038,1,12).translate(0,-.5,0),0xd4ee8a,0,0,0,g,basa),patak=mesh(new THREE.SphereGeometry(.008,14,12),0xd4ee8a,0,0,0,g,basa);patak.scale.y=1.5;hibla.castShadow=patak.castShadow=false;return{hibla,patak}})}
  if(tag=='duling'||tag=='salamin')[-.07,.07].forEach(x=>{mesh(new THREE.TorusGeometry(.055,.009,6,18),0x111111,x,.15,-.2,H);});
  if(tag=='galis'||tag=='langib')for(let i=0;i<14;i++){const g=E[i%2][i%4<2?'sh':'el'];put(.022,tag=='galis'?0xc0392b:0x6d2f1a,Math.sin(i*2.4)*.06,-.05-(i%5)*.05,Math.cos(i*2.4)*.065,g)}
  if(tag=='tuwalya'||tag=='pawis')box(.44,.06,.4,0xffffff,0,.6,0,T);
@@ -392,9 +393,13 @@ function decorate(p,[,col,SK,hc,hair,tag,fem],saya){
   const tali=mesh(new THREE.TorusGeometry(.17,.028,8,28),0x4fa89a,0,.005,0,p.kapa);tali.rotation.x=Math.PI/2}
  if(tag=='pasma')E.forEach(a=>put(.085,0xffffff,0,-.03,0,a.hand));
  if(tag=='siko')E.forEach(a=>put(.12,0xff5252,0,0,0,a.el));
- p.fx=[];const fly=tag=='bangaw'?[0x111111,.035,3]:tag=='utot'?[0xaed581,.11,5]:tag=='pawis'?[0x81d4fa,.035,4]:0;
- if(fly)for(let i=0;i<fly[2];i++){const m=put(fly[1],fly[0],0,0,0,p);m.material.transparent=true;m.material.opacity=tag=='utot'?.5:1;m.castShadow=false;p.fx.push(m)}
+ p.fx=[];const fly=tag=='bangaw'?[0x111111,.035,3]:tag=='utot'?[0xaed581,.11,5]:tag=='pawis'?[0x81d4fa,.035,6]:0;
+ if(tag=='bangaw')for(let i=0;i<4;i++)p.fx.push(gawaBangaw(p));else if(fly)for(let i=0;i<fly[2];i++){const m=put(fly[1],fly[0],0,0,0,tag=='pawis'?H:p);if(tag=='pawis')m.geometry=new THREE.LatheGeometry([[0,-.016],[.011,-.012],[.014,-.002],[.009,.012],[.003,.024],[0,.03]].map(v=>new THREE.Vector2(...v)),16);m.material.transparent=true;m.material.opacity=tag=='utot'?.5:tag=='pawis'?.85:1;m.castShadow=false;p.fx.push(m)}
  p.tag=tag;
+ if(tag=='chismis'){const g=new THREE.Group();T.add(g);p.mega=g;g.visible=false;
+  const b=(r1,r2,h,c,z)=>{const m=mesh(new THREE.CylinderGeometry(r1,r2,h,28),c,0,0,z,g);m.rotation.x=Math.PI/2;return m};
+  b(.038,.038,.09,0xf4f4f4,-.035);b(.042,.105,.16,0xe53935,-.155);b(.11,.11,.018,0xf4f4f4,-.242);b(.075,.075,.006,0x5a1010,-.25);b(.028,.022,.035,0x222228,.025);box(.028,.1,.035,0x222228,0,-.065,-.035,g);
+  [-.045,-.07,-.095].forEach(y=>{const d=mesh(new THREE.TorusGeometry(.027,.012,10,24),SK,0,y,-.035,g);d.rotation.x=Math.PI/2});put(.017,SK,.022,-.035,-.012,g)}
  if(tag=='rizz'){ // amerikana, kurbata at nakahawing buhok
   const tela={roughness:.92,side:2},harap=(x,y)=>{const P=[[0,.19],[.12,.175],[.26,.2],[.42,.252],[.52,.255],[.6,.19],[.645,.08]];let k=1;while(k<P.length-1&&y>P[k][0])k++;const[a,ra]=P[k-1],[b,rb]=P[k],r=ra+(rb-ra)*Math.max(0,Math.min(1,(y-a)/(b-a)));return-.72*Math.sqrt(Math.max(.0009,r*r-x*x))},
   hugis=(c,z,pts)=>{const V=pts.map(v=>new THREE.Vector2(...v)),out=[],lift=.004+(-z-.187)*.5,
@@ -420,10 +425,31 @@ function decorate(p,[,col,SK,hc,hair,tag,fem],saya){
     mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),28,r,10),c,0,0,0,H,{roughness:.45})};
   for(let i=0;i<13;i++){const z=-.15+i*.024,taas=i<6?.052-i*.005:.014;suklay(z,taas,.019,hc);suklay(z+.012,taas,.0028,0x3a2a20,.018)}
   [0,1,2,3,4].forEach(i=>{const z=-.12+i*.06,y=.14+Math.sqrt(.042-.0064-z*z*.9);const g=mesh(new THREE.SphereGeometry(.05,20,14),hc,-.12,y-.035,z,H,{roughness:.45});g.scale.set(.75,.8,1.1)})}
- if(tag=='shades'){box(.26,.07,.03,0x111111,0,.17,-.2,H);for(let i=0;i<10;i++)put(.035,i%2?0xffd60a:0x4dd0e1,(i%3-1)*.11,.1+(i%5)*.1,-.18,T)}
- if(saya){const sk=(a,b,h,y,c)=>mesh(new THREE.CylinderGeometry(a,b,h,18,1,true),c,0,y,0,p.hips,{side:2,flatShading:true});
+ if(tag=='shades'){
+  // aviator na shades: dalawang lente, gintong frame, tulay at tangkay papuntang tenga
+  [-1,1].forEach(k=>{const l=new THREE.Group();l.position.set(k*.066,.17,-.208);l.rotation.y=-k*.28;H.add(l);l.scale.set(1.12,.82,1);
+   const salamin=mesh(new THREE.CylinderGeometry(.048,.048,.008,32),0x10162a,0,0,0,l,{emissive:0x0a1030});salamin.rotation.x=Math.PI/2;
+   mesh(new THREE.TorusGeometry(.049,.006,10,36),0xffc933,0,0,-.002,l);const silaw=box(.012,.05,.002,0xbfe4ff,-.014,.006,-.007,l,{emissive:0x6090c0});silaw.rotation.z=-.7;
+   const tangkay=box(.006,.008,.21,0xffc933,k*.147,.182,-.09,H);tangkay.rotation.y=-k*.34});
+  box(.035,.007,.007,0xffc933,0,.186,-.214,H);
+  // disco na polo na may disenyo, kuwelyo, gintong kadena at sinturon, puting flare na pantalon
+  const cv=document.createElement('canvas');cv.width=cv.height=256;const x=cv.getContext('2d');x.fillStyle='#8e2fd0';x.fillRect(0,0,256,256);
+  for(let i=0;i<24;i++){const a=(i%6)*43+(Math.floor(i/6)%2)*21+10,b=Math.floor(i/6)*64+30;x.fillStyle=['#ffd60a','#ff4fa3','#35e0d0'][i%3];for(let j=0;j<6;j++){x.beginPath();x.ellipse(a+Math.cos(j)*10,b+Math.sin(j*1.05)*10,7,7,0,0,7);x.fill()}x.fillStyle='#fff';x.beginPath();x.arc(a,b,5,0,7);x.fill()}
+  const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;
+  const damit=m=>{m.material.map=tx;m.material.color.set(0xffffff)};
+  T.children.filter(m=>m.geometry&&m.geometry.type=='LatheGeometry').forEach(damit);
+  E.forEach(a=>damit(cyl(.094,.075,.2,col,0,-.09,0,a.sh)));
+  [-1,1].forEach(k=>{const kw=mesh(new THREE.ConeGeometry(.05,.14,3),0xffffff,k*.085,.57,-.165,T);kw.scale.z=.25;kw.rotation.z=k*2.5});
+  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-.09,.62,-.14],[-.055,.52,-.19],[0,.45,-.2],[.055,.52,-.19],[.09,.62,-.14]].map(v=>new THREE.Vector3(...v))),32,.008,8),0xffc933,0,0,0,T);
+  put(.028,0xffc933,0,.43,-.2,T);
+  const sinturon=mesh(new THREE.TorusGeometry(.195,.026,10,40),0x1a1024,0,.08,0,p.hips);sinturon.rotation.x=Math.PI/2;sinturon.scale.y=.75;box(.07,.05,.02,0xffc933,0,.08,-.165,p.hips);
+  if(!saya)p.legs.forEach(g=>{cyl(.108,.082,.39,0xf4f1ff,0,-.19,0,g.hip);mesh(new THREE.SphereGeometry(.083,20,14),0xf4f1ff,0,0,0,g.knee);cyl(.083,.125,.36,0xf4f1ff,0,-.18,0,g.knee)})}
+ if(saya){p.saya=joint(p.hips,0,0,0);
+  // shorts sa ilalim ng saya (skort), para walang hitang lumulusot
+  p.legs.forEach(g=>cyl(.116,.1,.3,col,0,-.13,0,g.hip));
+  const sk=(a,b,h,y,c)=>mesh(new THREE.CylinderGeometry(a,b,h,18,1,true),c,0,y,0,p.saya,{side:2,flatShading:true});
   sk(.215,.33,.27,-.1,col);sk(.318,.345,.045,-.245,0xffffff);sk(.218,.228,.06,.04,0xffffff);
-  for(let i=0;i<12;i++){const a=i*Math.PI/6,m=box(.022,.25,.008,0xffffff,Math.sin(a)*.272,-.1,Math.cos(a)*.272,p.hips);m.rotation.set(-.4,a,0,'YXZ')}}
+  for(let i=0;i<12;i++){const a=i*Math.PI/6,m=box(.022,.25,.008,0xffffff,Math.sin(a)*.272,-.1,Math.cos(a)*.272,p.saya);m.rotation.set(-.4,a,0,'YXZ')}}
 }
 // tatlong tagahanga ni Jose Rizz sa lobby
 function makeFans(){const g=new THREE.Group();scene.add(g);g.list=[];
@@ -444,10 +470,28 @@ function moveFans(t){const show=state=='menu'&&CH[pickMe][5]=='rizz';if(show&&!f
  fans.list.forEach(({q,h,arms,heart,x,z,i})=>{const a=t*.003+i*2;q.position.y=Math.abs(Math.sin(a*1.6))*.03;h.rotation.z=Math.sin(a)*.12;
   arms[0].rotation.z=x<0?-.35:-2.5-Math.sin(a*3)*.3;arms[1].rotation.z=x<0?2.5+Math.sin(a*3)*.3:.35;
   const u=(t*.0004+i*.33)%1;heart.position.set(x*(1-u*.25)+Math.sin(u*9)*.05,1.75+u*.55,z);heart.material.opacity=1-u})}
-function effects(p,t){p.fx.forEach((m,i)=>{const a=t*.001*(p.tag=='bangaw'?5:1.2)+i*2.1;
- if(p.tag=='bangaw')m.position.set(Math.cos(a)*.45,1.75+Math.sin(a*2.3)*.18,Math.sin(a)*.45);
+// totoong hugis ng bangaw: katawan, ulo, pulang mata, pakpak at paa
+function gawaBangaw(p){const g=new THREE.Group();p.add(g);g.scale.setScalar(1.25);
+ const bahagi=(r,c,x,y,z,o)=>{const m=mesh(new THREE.SphereGeometry(r,14,12),c,x,y,z,g,o);m.castShadow=false;return m};
+ bahagi(.026,0x1f3d36,0,0,.026,{emissive:0x0a2a22}).scale.set(.9,.85,1.45);bahagi(.022,0x141414,0,.004,-.008);bahagi(.016,0x141414,0,.002,-.033);
+ [-1,1].forEach(d=>{bahagi(.01,0xc0281e,d*.012,.007,-.04);[-.012,.006,.022].forEach(z=>{const paa=box(.035,.003,.003,0x111111,d*.025,-.022,z,g);paa.rotation.z=-d*.7})});
+ g.userData.pakpak=[-1,1].map(d=>{const w=new THREE.Group();w.position.set(d*.008,.02,-.006);g.add(w);
+  const m=bahagi(.026,0xdff4ff,0,0,0,{transparent:true,opacity:.6});w.add(m);m.position.set(d*.03,0,.022);m.scale.set(1.15,.08,.65);m.rotation.y=-d*.6;return w});
+ return g}
+function effects(p,t){
+ // sipon: dahan-dahang tumutulo, biglang sisinghutin, tapos tutulo ulit
+ if(p.sipon){const u=(t%2600)/2600,singhot=u>.72;
+  p.sipon.forEach((s,i)=>{const haba=(i?.085:.055),l=u<.72?.008+haba*Math.pow(u/.72,1.6):Math.max(.004,(haba+.008)*(1-(u-.72)/.12));
+   s.hibla.scale.y=l;s.patak.position.y=-l;s.patak.scale.setScalar(.6+Math.min(1,l/haba)*.55);s.patak.scale.y*=1.4});
+  if(singhot)p.head.rotation.x+=Math.sin((u-.72)/.28*Math.PI)*.28}
+p.fx.forEach((m,i)=>{const a=t*.001*(p.tag=='bangaw'?5:1.2)+i*2.1;
+ if(p.tag=='bangaw'){const lipad=b=>new THREE.Vector3(Math.cos(b)*(.42+Math.sin(b*3.1+i)*.1),1.75+Math.sin(b*2.3+i)*.2+Math.sin(b*7)*.03,Math.sin(b*1.3)*.45),ngayon=lipad(a),sunod=lipad(a+.06);
+  m.position.copy(ngayon);m.rotation.y=Math.atan2(ngayon.x-sunod.x,ngayon.z-sunod.z);m.userData.pakpak.forEach((w,k)=>w.rotation.z=(k?1:-1)*(.35+Math.sin(t*.09+i)*.7))}
  else if(p.tag=='utot'){const q=(a*.5)%1;m.position.set(Math.sin(a*3)*.15,.75+q*.5,.3+q*.7);m.scale.setScalar(.4+q)}
- else m.position.set(Math.cos(i*1.7)*.27,1.95-(a%1)*.6,Math.sin(i*1.7)*.27)})}
+ else{ // pawis: patak na dumadausdos sa mukha, tapos nahuhulog
+  const u=(t/1900+i*.27)%1,x=[-.125,.12,-.06,.075,-.16,.155][i%6],y=.235-Math.min(u,.8)*Math.min(u,.8)*.27,hulog=Math.max(0,u-.8),
+  z=-Math.sqrt(Math.max(0,.0372-x*x-(y-.14)*(y-.14)))-.006;
+  m.position.set(x,y-hulog*hulog*7,z-hulog*.15);m.scale.set(1,1+Math.min(u,.8)*.7,.7);m.material.opacity=.85*Math.min(1,u*8)*(1-hulog*4)}})}
 // paddle: sariling disenyo bawat karakter [tatak, ikalawang kulay, pattern]
 const PD={kulangot:['👃','#2f5d1e',0],tuwalya:['✂️','#0b3d91',1],kulambo:['🦟','#00695c',2],bigote:['☀️','#7a3b00',3],galis:['🩹','#4e342e',0],utot:['💨','#33691e',4],duling:['👀','#311b92',3],sipon:['🤧','#006064',4],pawis:['💦','#8e0000',1],bangaw:['🪰','#3e2723',2],chismis:['💋','#880e4f',0],pasma:['⚡','#004d40',1],langib:['✨','#f57f17',3],muta:['🌙','#4a148c',4],siko:['💪','#0d47a1',1],salamin:['👓','#37474f',2],shades:['🪩','#6a0050',3],rizz:['✒️','#6d4c1f',1]};
 function paddleCanvas(c){const[icon,k,pat]=PD[c[5]],cv=document.createElement('canvas');cv.width=256;cv.height=320;const x=cv.getContext('2d'),col='#'+c[1].toString(16).padStart(6,'0');
@@ -470,7 +514,7 @@ function paddle(h,c){
 // hulma bawat karakter: [pisngi, haba ng baba, lapad ng noo, lapad ng katawan, laki ng tiyan]
 const HUG=[[.2,-.08,0,1.15,1.2],[-.06,.16,.02,.85,.85],[-.16,.32,0,.8,.78],[.12,0,.14,1.25,1.4],[-.12,.06,-.05,.95,.9],[.32,-.14,-.09,1.4,1.7],[-.08,.2,.12,.86,.83],[.14,-.1,.05,.95,1],[.02,.1,-.04,1.28,1.12],
  [.25,-.05,0,1.2,1.35],[.08,.15,-.06,1,1],[-.12,.22,.08,.8,.83],[.07,0,.05,.9,.88],[.3,-.13,-.07,1.35,1.55],[-.16,.3,.02,.78,.78],[-.09,-.08,.1,.95,1.15],[0,.08,0,1.05,1],[-.04,.05,.09,.95,.9]];
-function hulmaKatawan(p,[,,,w,d]){
+function hulmaKatawan(p,[,,,w,d]){p.lapad=[w,(w+d)/2];
  const laki=(par,x,z)=>par.children.filter(m=>m.isMesh).forEach(m=>{m.position.x*=x;m.position.z*=z;m.scale.x*=x;m.scale.z*=z});
  laki(p.torso,w,d);laki(p.hips,w,(w+d)/2);const s=Math.sqrt(w);
  p.arms.forEach(a=>{a.sh.position.x*=w;laki(a.sh,s,s);laki(a.el,s,s)});p.legs.forEach(g=>{g.hip.position.x*=s;laki(g.hip,s,s);laki(g.knee,s,s)})}
@@ -506,7 +550,10 @@ function player(c,saya){
   for(let i=0;i<4;i++){const y=-.062-i*.027;if(x>0){const d=mesh(new THREE.TorusGeometry(.036,.0135,8,18,4.8),SKIN,0,y-.01,0,hand);d.rotation.x=Math.PI/2}
    else{const d=joint(hand,.012,-.1,-.042+i*.028);d.rotation.z=-.35;cyl(.0135,.012,.075-Math.abs(i-1.4)*.01,SKIN,0,-.035,0,d);ballJ(.012,SKIN,d,-.07)}}
   const hinlalaki=cyl(.018,.015,.07,SKIN,x<0?.045:-.035,-.07,-.04,hand);hinlalaki.rotation.set(.5,0,x<0?.6:-.9);return{sh,el,hand}});
- const h=arms[1].hand;paddle(h,c);
+ // handshake grip: nakatagilid ang paddle mula sa kamao, kasama ang nakapulupot na daliri
+ const h=joint(arms[1].hand,0,-.085,0);h.rotation.x=.65;
+ arms[1].hand.children.filter(m=>m.geometry&&m.geometry.type=='TorusGeometry').forEach(m=>{m.position.y+=.085;h.add(m)});
+ paddle(joint(h,0,.085,0),c);
  Object.assign(p,{hips,torso,head,legs,arms,swing:0,prep:0,next:'drive',kind:'drive',ph:0,run:0,mood:0,bh:false,px:0,pz:0,pose:[.5,.25,1.3,0]});
  decorate(p,c,saya);hulmaKatawan(p,HUG[CH.indexOf(c)]);outline(p);return p}
 // [balikat x, balikat z, siko, ikot ng katawan]
@@ -545,15 +592,44 @@ function animate(p,side,dt,now){
     else if(d==2){sx=lsx=1.25+v*.2;sz=-.32;lsz=.32;el=lel=.7;p.hips.position.y+=Math.abs(v)*.13;p.legs.forEach((g,i)=>{const t=Math.max(0,Math.sin(a+i*Math.PI));g.hip.rotation.x+=t*.8;g.knee.rotation.x-=t*1.4})}
     else{const c=(Math.sin(now*.007)+1)/2;p.hips.position.y-=c*.2;p.legs.forEach(g=>{g.hip.rotation.x+=c*.7;g.knee.rotation.x-=c*1.4;g.ankle.rotation.x+=c*.7});sx=lsx=.55+c*.35;sz=.1;lsz=-.1;el=lel=.2;tw=Math.sin(now*.014)*.4;p.kx=Math.sin(now*.014)*.12;lean=-.5*c}}
   else{sx=lsx=.15;sz=.15;lsz=-.15;el=lel=.2;lean=-.4;nod=-.5}}
- const sayaw=p.tag=='shades'&&((state=='menu'&&!p.demo&&p.swing<=0)||(state=='over'&&p.mood>0));p.hips.position.x=sayaw?Math.sin(now*.008)*.13:p.kx;
- if(sayaw){const u=Math.sin(now*.008)>0;sx=u?2.6:.7;sz=u?.7:-.5;el=.15;lsx=.3;lsz=-.9;lel=1.9;tw=Math.sin(now*.004)*.5}
+ p.hips.position.x=p.kx;
+ 
  if(p.kapa)p.kapa.rotation.x=-r*.45-.04-Math.sin(now*.004)*.04;
  p.arms[1].sh.rotation.set(sx,0,sz);p.arms[1].el.rotation.x=el;p.arms[1].hand.rotation.set(p.swing>0?.3:.15,p.bh?-.5:.3,0);
  p.arms[0].sh.rotation.set(lsx,0,lsz);p.arms[0].el.rotation.x=lel+idle*.06;
  p.torso.rotation.set(lean+idle*.015,tw,-l*.14*r);
  const look=Math.atan2(-bx,Math.max(.6,near))-tw;
  p.head.rotation.set(nod-lean*.6,Math.max(-.9,Math.min(.9,look)),0);
- abutin(p,coming||state=='home',dt)}
+ abutin(p,coming||state=='home',dt);megaphone(p);nginig(p);giling(p);ayosSaya(p)}
+// Dodong Giling: paikot na giling ng balakang, steady ang paa at kontra ang dibdib
+function giling(p){p.hips.rotation.set(0,0,0);if(p.tag!='shades'||!(state=='menu'||(state=='over'&&p.mood>0)))return;
+ const a=performance.now()*.0075,s=Math.sin(a),c=Math.cos(a),hx=s*.13,hz=c*.1;
+ p.hips.position.x=hx;p.hips.position.z=hz;p.hips.position.y=.73+Math.sin(a*2)*.025+(state=='menu'?.033:0);
+ p.hips.rotation.set(c*.2,s*.3,-s*.24);p.torso.rotation.set(-c*.17-.05,-s*.3,s*.22);p.head.rotation.set(0,0,-s*.08);
+ p.legs.forEach((g,i)=>{const hita=.45+hz/.72-c*.2;g.hip.rotation.set(hita,-s*.3,(i?.14:-.14)-hx/.72+s*.24);g.knee.rotation.x=-.9;g.ankle.rotation.x=.9-hita-c*.2});
+ const[kaliwa,kanan]=p.arms;// palo nang palo habang gumigiling: atras, tama, habol, balik
+ const u=(performance.now()%1400)/1400,[atras,tama,habol]=SHOTS.drive[0],
+ pose=u<.3?mix(habol,atras,ease(u/.3)):u<.55?mix(atras,tama,ease((u-.3)/.25)):u<.75?mix(tama,habol,ease((u-.55)/.2)):habol;
+ kanan.sh.rotation.set(pose[0],0,pose[1]);kanan.el.rotation.x=pose[2];kanan.hand.rotation.set(.2,.3,0);p.torso.rotation.y+=pose[3]*.35;
+ kaliwa.sh.rotation.set(.15,0,-.75+s*.08);kaliwa.el.rotation.x=1.7}
+// ang saya ay lumalapad at sumusunod sa hita kapag nakayuko
+function ayosSaya(p){const s=p.saya;if(!s)return;const[w,d]=p.lapad||[1,1],x=p.legs.map(g=>g.hip.rotation.x),harap=Math.max(0,...x),likod=Math.max(0,-Math.min(...x)),
+ tagilid=Math.max(...p.legs.map(g=>Math.abs(g.hip.rotation.z)));
+ s.scale.set(w*(1.04+tagilid*.5),1,d*(1.04+(harap+likod)*.45));s.position.z=(likod-harap)*.11}
+// Pining Pasma: nanginginig ang mga kamay sa lobby
+function nginig(p){if(p.tag!='pasma')return;const t=performance.now(),k=state=='menu'?.6+Math.abs(Math.sin(t*.0016))*.6:0;
+ p.arms.forEach((a,i)=>{const n=Math.sin(t*.085+i*2)*k;a.el.rotation.x+=n*.07;a.hand.rotation.z=n*.28;if(!i)a.hand.rotation.x=Math.sin(t*.11)*.22*k;else a.hand.rotation.x+=Math.sin(t*.11)*.18*k})}
+// Charing sa lobby lang: itinataas ang megaphone at nagbabandilyo
+function megaphone(p){const m=p.mega;if(!m)return;const bukas=state=='menu'&&p===me;p.arms[0].hand.children.forEach(k=>{if(k.isGroup)k.visible=!bukas});m.visible=bukas;if(!bukas)return;
+ const u=(performance.now()%3600)/3600,w=ease(Math.max(0,Math.min(1,u/.15,(.75-u)/.15))),sh=p.arms[0].sh,el=p.arms[0].el;
+ const v=new THREE.Vector3(-.05,.74,-.29).sub(sh.position),d=Math.max(.1,Math.min(.6,v.length())),
+ e=Math.acos(Math.max(-1,Math.min(1,(d*d-.09-.0961)/(2*.3*.31)))),a=Math.atan2(.31*Math.sin(e),.3+.31*Math.cos(e));
+ sh.quaternion.slerp(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,-Math.cos(a),-Math.sin(a)),v.normalize()),w);el.rotation.x+=(e-el.rotation.x)*w;
+ p.updateMatrixWorld(true);m.rotation.x=-1.35*(1-w);
+ // ang hawakan ng megaphone ang nasa loob ng kamao
+ m.position.copy(p.torso.worldToLocal(p.arms[0].hand.localToWorld(new THREE.Vector3(0,-.07,0)))).sub(new THREE.Vector3(0,-.07,-.035).applyAxisAngle(new THREE.Vector3(1,0,0),m.rotation.x));
+ const sigaw=w>.85;if(sigaw){p.head.rotation.set(.08,0,0);m.scale.setScalar(1+Math.abs(Math.sin(performance.now()*.02))*.08)}else m.scale.setScalar(1);
+ if(sigaw&&!p.sumisigaw)talk(pickMe,'Bandilyo Abaknon!');else if(!sigaw&&p.sumisigaw)$('say').hidden=true;p.sumisigaw=sigaw}
 // inverse kinematics: idinidikit ang gitna ng paddle sa bola sa sandali ng palo
 function abutin(p,paparating,dt){
  p.hips.position.z=0;let w=0,t=ball.position;
@@ -565,10 +641,10 @@ function abutin(p,paparating,dt){
  p.updateMatrixWorld(true);
  const s=sh.getWorldPosition(new THREE.Vector3()),dx=t.x-s.x,dz=t.z-s.z,h=Math.hypot(dx,dz),labis=Math.min(.75,Math.max(0,h-.7))*w;
  if(labis>0){const c=Math.cos(p.rotation.y),n=Math.sin(p.rotation.y),mx=dx/h*labis,mz=dz/h*labis;p.hips.position.x+=mx*c-mz*n;p.hips.position.z+=mx*n+mz*c;p.updateMatrixWorld(true)}
- const v=p.torso.worldToLocal(t.clone()).sub(sh.position),d=Math.max(.36,Math.min(.909,v.length())),
- e=Math.acos(Math.max(-1,Math.min(1,(d*d-.09-.3721)/(2*.3*.61)))),a=Math.atan2(.61*Math.sin(e),.3+.61*Math.cos(e));
+ const v=p.torso.worldToLocal(t.clone()).sub(sh.position),d=Math.max(.34,Math.min(.889,v.length())),
+ e=Math.acos(Math.max(-1,Math.min(1,(d*d-.09-.3481)/(2*.3*.59)))),a=Math.atan2(.59*Math.sin(e),.3+.59*Math.cos(e));
  sh.quaternion.slerp(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,-Math.cos(a),-Math.sin(a)),v.normalize()),w);
- el.rotation.x+=(e-el.rotation.x)*w;hand.rotation.x*=1-w;hand.rotation.y*=1-w}
+ el.rotation.x+=(e-el.rotation.x)*w;hand.rotation.x+=(-.65-hand.rotation.x)*w;hand.rotation.y*=1-w}
 let me,ai,pickMe=0,pickAi=9,saya=false;
 function build(){[me,ai].forEach(p=>p&&scene.remove(p));me=player(CH[pickMe],saya);ai=player(CH[pickAi],!!CH[pickAi][6]);ai.rotation.y=Math.PI}
 build();
@@ -745,7 +821,7 @@ let lvl=1;[...$('lvl').children].forEach((b,i,all)=>b.onclick=()=>{lvl=i;[...$('
 [...$('tabs').children].forEach((b,i)=>b.onclick=()=>{[...$('tabs').children].forEach((x,j)=>x.classList.toggle('on',j==i));document.querySelectorAll('.pane').forEach((p,j)=>p.hidden=j!=i)});
 const lipat=d=>{const i=(pickMe+d+CH.length)%CH.length;choose(i,!!CH[i][6]);list.children[i].scrollIntoView({block:'nearest',inline:'center'})};
 $('prev').onclick=()=>lipat(-1);$('next').onclick=()=>lipat(1);
-function choose(i,s){pickMe=i;saya=s;$('name').textContent=CH[i][0];$('bio').textContent=BIO[i];if(pickAi==i)pickAi=(i+1)%CH.length;build();lobbyPos();view();me.swing=1;
+function choose(i,s){hush();pickMe=i;saya=s;$('name').textContent=CH[i][0];$('bio').textContent=BIO[i];if(pickAi==i)pickAi=(i+1)%CH.length;build();lobbyPos();view();me.swing=1;
  [...list.children].forEach((b,j)=>b.classList.toggle('on',j==i));$('o0').classList.toggle('on',!s);$('o1').classList.toggle('on',s)}
 function lobbyPos(){me.position.set(0,0,6.9);me.rotation.y=Math.PI;target.set(0,6.9)}
 function home(){hush();state='home';say('');v.set(0,0,0);me.position.set(-1.4,0,4.2);me.rotation.y=-.37;target.set(-1.4,4.2);ai.position.set(1.6,0,-3.5);ai.rotation.y=2.77;view()}
