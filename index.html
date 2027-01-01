@@ -74,6 +74,20 @@ button:focus-visible{outline:3px solid #fff}
 #score small{font-size:10px;margin:0 6px;vertical-align:2px}
 #msg{top:calc(80px + env(safe-area-inset-top,0px))!important;font-size:14px}
 #back{font-size:11px!important;padding:6px 9px!important}
+#room{position:fixed;inset:0;z-index:5;display:flex;overflow-y:auto;touch-action:pan-y;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));background:#0d0a24d9;box-sizing:border-box;text-align:center}
+.kard{position:relative;margin:auto;width:min(100%,340px);box-sizing:border-box;padding:18px 16px;border-radius:24px;border:3px solid #7f6bd6;background:linear-gradient(#35287a,#17123a);box-shadow:0 12px 30px #000a}
+.kard h2{margin:0 0 12px;font-size:30px;color:var(--ink)}.kard h2 span{color:var(--ball)}
+.kard label,.kard b{display:block;font-size:13px;margin-bottom:6px;opacity:.9}
+.kard select,.kard input{box-sizing:border-box;font-family:inherit;font-weight:800;border:0;border-radius:12px;background:#fff6e9;color:#1b1740}
+.kard select{width:100%;padding:11px;font-size:15px;margin-bottom:12px}
+.kard section{background:#ffffff14;border-radius:16px;padding:12px}
+#host,#join{background:linear-gradient(#5fe36b,#1f9e45);color:#fff;box-shadow:0 4px 0 #11662b;padding:13px 16px}
+#host{width:100%}.sali{display:flex;gap:8px}.sali input{flex:1;min-width:0;text-align:center;font-size:24px;letter-spacing:6px}
+#bigcode{margin-top:12px;font-size:52px;font-weight:800;letter-spacing:10px;color:var(--ball);user-select:text;-webkit-user-select:text}
+.o{font-size:12px;opacity:.7;margin:8px 0}#vsmsg{margin:10px 0 0;font-size:13px;min-height:18px}
+#isara{position:absolute;right:10px;top:10px;padding:6px 11px;background:#ffffff22}
+#home{overflow-y:auto;touch-action:pan-y}
+#code{user-select:text;-webkit-user-select:text}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2a2158">
@@ -88,23 +102,36 @@ button:focus-visible{outline:3px solid #fff}
 <div id="title">Pikul Ball</div>
 <div id="home" hidden>
 <div class="logo"><i></i><h1>PIKUL<br>BALL</h1><p>Palo, Talbog, Kantyawan!</p></div>
-<div class="menu"><button class="on" id="play">▶ Maglaro</button><button id="how">❓ Paano maglaro</button><button id="snd">🔊 Music: On</button>
-<button id="install">📲 I-install ang App</button>
+<div class="menu"><button class="on" id="play">Maglaro<small style="display:block;font-size:13px;font-weight:500;line-height:1.2">Offline</small></button>
+<button id="vs">1v1 Online</button>
+<div id="room" hidden role="dialog" aria-label="1v1 Online">
+<div class="kard">
+<button id="isara" aria-label="Isara">✕</button>
+<h2>1v1 <span>Online</span></h2>
+<label for="vsch">Pambato mo</label><select id="vsch"></select>
+<section><b>Ikaw ang maghahamon</b><button id="host">Gumawa ng laban</button><div id="bigcode" hidden></div></section>
+<div class="o">o kaya</div>
+<section><b>May code ka na?</b><div class="sali"><input id="code" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Code ng laban"><button id="join">Sumali</button></div></section>
+<p id="vsmsg" aria-live="polite"></p>
+</div>
+</div>
+<button id="how">Paano maglaro</button><button id="snd">Music: On</button>
+<button id="install">I-install ang App</button>
 <p id="insthelp" class="info" hidden></p>
-<button id="dev">👨‍💻 About the Developer</button>
+<button id="dev">About the Developer</button>
 <p id="devinfo" class="info" hidden><b>Daryl Gilo</b><br>BS Information Technology<br>Capul N. Samar</p>
 <p id="help" hidden>I-drag o arrow keys para gumalaw. Kusang papalo kapag abot mo ang bola. Kusang pinipili ang drive, lob o dink. Mag-tap o Space para mag-serve. Unahan sa 11, lamang ng 2.</p></div>
 </div>
 <div id="say" aria-live="polite" hidden></div>
-<button id="hb" hidden>🏠</button>
+<button id="hb" hidden>Home</button>
 <div id="start">
 <button class="arrow" id="prev" aria-label="Nakaraang karakter">◀</button><button class="arrow" id="next" aria-label="Susunod na karakter">▶</button>
 <div class="plate"><h1 id="name"></h1><p id="bio"></p></div>
-<div id="tabs"><button class="on">👤 Karakter</button><button>🗺️ Lugar</button><button>⚙️ Antas</button></div>
-<div class="pane"><div id="list"></div><div class="row"><button id="o0">🩳 Shorts</button><button id="o1">🎾 Sporty na saya</button></div></div>
+<div id="tabs"><button class="on">Karakter</button><button>Lugar</button><button>Antas</button></div>
+<div class="pane"><div id="list"></div><div class="row"><button id="o0">Shorts</button><button id="o1">Sporty na saya</button></div></div>
 <div class="pane" hidden><div id="envs"></div></div>
-<div class="pane" hidden><div class="row" id="lvl"><button>🟢<br>Beginner</button><button class="on">🟡<br>Intermediate</button><button>🔴<br>Pro</button></div></div>
-<button id="go">▶ MAGLARO</button>
+<div class="pane" hidden><div class="row" id="lvl"><button>Beginner</button><button class="on">Intermediate</button><button>Pro</button></div></div>
+<button id="go">MAGLARO</button>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -152,14 +179,14 @@ box(6.7,.08,.05,0xfff6e9,0,.88,0);
 [-3.38,3.38].forEach(x=>cyl(.05,.05,.95,0x222244,x,.47,0));
 // battle areas: [pangalan, langit, hamog, lupa, court, kitchen, liwanag]
 const ENV=[
-['🌇 Manila Bay',['#3b2a9e','#b04fb0','#ff7a6b','#ffd66b'],0x8a4f7d,0x2f6b5e,0x3457c9,0xe8714f,.85],
-['🏖️ Boracay',['#0a6fe0','#35a8ff','#93dcff','#f2fdff'],0xbfe6f5,0xfff1d0,0x0f8f9e,0xff8a65,1],
-['🎉 Barangay Fiesta',['#2b7df0','#62b4ff','#b6e6ff','#fff6d8'],0xcfe0e8,0x8d8f93,0x2e7d4f,0xc0473a,.95],
-['🌾 Banaue',['#2f97e8','#7fd0f5','#e4fbe0','#fff5a8'],0xcfe6c4,0x6a9a35,0xb06a3b,0x8a4a2b,.95],
-['🌃 BGC sa Gabi',['#05061a','#0d1038','#272a6b','#6a3a8a'],0x1a1c48,0x15172e,0x1f2a7a,0x8e24aa,.5],
-['🗿 Rizal Park',['#2b86e8','#6ab8ff','#bfe8ff','#fff4d6'],0xcfe6f0,0x4f9a45,0x9c4a3c,0xd9b56a,.95],
-['🟤 Chocolate Hills',['#3a92e0','#80c6f8','#d4f0ff','#fff0c0'],0xd2e8ee,0x5f9438,0x2f6fb0,0xc0673a,.95],
-['🌋 Mayon',['#3f74d6','#8fb4f5','#ffd9c4','#fff0c8'],0xd8d4ea,0x5a9040,0x7a3f8f,0xe8714f,.95]];
+['Manila Bay',['#3b2a9e','#b04fb0','#ff7a6b','#ffd66b'],0x8a4f7d,0x2f6b5e,0x3457c9,0xe8714f,.85],
+['Boracay',['#0a6fe0','#35a8ff','#93dcff','#f2fdff'],0xbfe6f5,0xfff1d0,0x0f8f9e,0xff8a65,1],
+['Barangay Fiesta',['#2b7df0','#62b4ff','#b6e6ff','#fff6d8'],0xcfe0e8,0x8d8f93,0x2e7d4f,0xc0473a,.95],
+['Banaue',['#2f97e8','#7fd0f5','#e4fbe0','#fff5a8'],0xcfe6c4,0x6a9a35,0xb06a3b,0x8a4a2b,.95],
+['BGC sa Gabi',['#05061a','#0d1038','#272a6b','#6a3a8a'],0x1a1c48,0x15172e,0x1f2a7a,0x8e24aa,.5],
+['Rizal Park',['#2b86e8','#6ab8ff','#bfe8ff','#fff4d6'],0xcfe6f0,0x4f9a45,0x9c4a3c,0xd9b56a,.95],
+['Chocolate Hills',['#3a92e0','#80c6f8','#d4f0ff','#fff0c0'],0xd2e8ee,0x5f9438,0x2f6fb0,0xc0673a,.95],
+['Mayon',['#3f74d6','#8fb4f5','#ffd9c4','#fff0c8'],0xd8d4ea,0x5a9040,0x7a3f8f,0xe8714f,.95]];
 // anime na court at net: kintab sa sahig, makakapal na guhit, makulay na poste
 {const c=document.createElement('canvas');c.width=256;c.height=512;const g=c.getContext('2d');g.fillStyle='#dcdcdc';g.fillRect(0,0,256,512);
  g.fillStyle='#ffffff';[[40,46],[115,14],[330,70],[430,18]].forEach(([y,h])=>{g.beginPath();g.moveTo(0,y+90);g.lineTo(256,y-40);g.lineTo(256,y-40+h);g.lineTo(0,y+90+h);g.fill()});
@@ -732,7 +759,7 @@ function pok(f){if(!ac||mute)return;const o=ac.createOscillator(),a=ac.createGai
 const v=new THREE.Vector3(),score={1:0,'-1':0};
 let state='menu',server=1,last=1,hits=0,bounces=0,wait=0,shot='drive',mx=0,target=new THREE.Vector2(1.5,6.9);
 const say=t=>$('msg').textContent=t;
-function hud(){$('score').innerHTML=`${score[1]}<small>${CH[pickMe][0].split(' ').pop()}${server==1?' 🟡':''}</small>:<small>${server==-1?'🟡 ':''}${CH[pickAi][0].split(' ').pop()}</small>${score[-1]}`}
+function hud(){$('score').innerHTML=`${score[1]}<small>${CH[pickMe][0].replace('Aling ','').split(' ')[0]}${server==1?' ●':''}</small>:<small>${server==-1?'● ':''}${CH[pickAi][0].replace('Aling ','').split(' ')[0]}</small>${score[-1]}`}
 function setup(){hush();
  state='serve';me.rotation.y=0;bounces=hits=0;me.ct=ai.ct=0;me.swing=ai.swing=me.prep=ai.prep=0;
  const sx=(score[server]%2?-1.5:1.5)*server;
@@ -751,12 +778,13 @@ function hit(side,p){
  else{
   const s=p.next;
   const depth={drive:5.3,lob:6,dink:1.4}[s];T={drive:.8,lob:1.6,dink:.95}[s];tz=-side*depth;
-  if(side==1)tx=Math.max(-2.6,Math.min(2.6,mx*2.6+(x-p.position.x)*1.2+(Math.random()-.5)*.6));
+  if(side==1||net)tx=Math.max(-2.6,Math.min(2.6,(side==1?mx:mx2)*2.6+(x-p.position.x)*1.2+(Math.random()-.5)*.6));
   else{tx=(me.position.x>0?-1:1)*Math.random()*2.6;if(Math.random()<[.28,.1,.02][lvl]){tx*=1.6;tz*=1.2}}
  }
- if(side==-1&&state!='serve')T*=[1.22,1,.88][lvl];
+ if(side==-1&&!net&&state!='serve')T*=[1.22,1,.88][lvl];
  p.kind=state=='serve'?'drive':p.next;(side==1?ai:me).next=Math.abs(p.position.z)<3.5?(Math.random()<.4?'lob':'drive'):['drive','drive','dink','lob'][Math.random()*4|0];
  p.contact=ball.position.clone();p.ct=1;putok(ball.position);
+ ipadala({t:'hit',s:side,k:p.kind,b:ball.position.toArray()});
  const name=p.kind.toUpperCase()+'!';state='rally';last=side;hits++;bounces=0;p.swing=1;launch(tx,tz,T);pok(520+Math.random()*80);say(name)}
 // kantyawan
 const LINYA=['Gusto mo ng kulangot shot?','Walang sakit ’yan, parang kagat lang ng langgam!','Nasa kulambo ka pa yata, gising!','Kumintab ang noo ko sa galing!','Makati ba? Ganyan talaga ’pag talo!','Naamoy mo ba ang pagkatalo mo?','Dalawa kayong tinalo ko!','Singhot muna bago iyak!','Pinagpawisan ka na? Ako basang-basa na!','Pati bangaw ko pumapalakpak!','Ikakalat ko sa buong barangay na talo ka!','Pasmado man, panalo pa rin!','Langib lang ’to, ikaw durog!','Naghilamos ka ba? Hindi mo nakita ang bola!','Tikman mo ang siko ko!','Apo, umuwi ka na at magpraktis!','Bago ka bumawi, sabayan mo muna ang giling ko!','Isang dink para kay Maria, isa para kay Clara!','Yehey! Ako panalo, bleh!'];
@@ -824,13 +852,13 @@ function hush(){clearTimeout(t2);clearTimeout(t3);$('say').hidden=true;if(window
 function kantyaw(w){hush();const win=w==1?pickMe:pickAi,lose=w==1?pickAi:pickMe;
  if(CH[win][5]=='utot'||CH[lose][5]=='utot')noise(110,.5,'sawtooth',55);else if(w==1)[523,659,784].forEach((f,i)=>setTimeout(()=>noise(f,.18,'triangle',f),i*110));else noise(330,.8,'sawtooth',110);
  talk(win,pick1(win,[LINYA[win],...MORE[win].split('|'),...MORE2[win].split('|')]));t2=setTimeout(()=>talk(lose,pick1('sagot',SAGOT)),2400)}
-function point(winner,why){const puntos=winner==server;if(puntos)kantyaw(winner);
+function point(winner,why){ipadala({t:'point',w:winner,why,p:winner==server});const puntos=winner==server;if(puntos)kantyaw(winner);
  state='over';wait=puntos?4.5:2;if(puntos)me.indak=ai.indak=((me.indak|0)+1+(Math.random()*3|0))%4;if(puntos&&winner==1)me.rotation.y=Math.PI;me.mood=puntos?winner:0;ai.mood=puntos?-winner:0;
  let t=why+'. ';
  if(winner==server){score[server]++;t+=winner==1?'Puntos mo!':'Puntos ni '+CH[pickAi][0]+'.'}
  else{server=winner;t+='Lipat ng serve.'}
  hud();
- if(score[winner]>=11&&score[winner]-score[-winner]>=2){state='end';t=winner==1?'Panalo ka! 🏆 Mag-tap para umulit.':'Panalo si '+CH[pickAi][0]+'. Mag-tap para umulit.'}
+ if(score[winner]>=11&&score[winner]-score[-winner]>=2){state='end';t=winner==1?'Panalo ka! Mag-tap para umulit.':'Panalo si '+CH[pickAi][0]+'. Mag-tap para umulit.'}
  say(t);pok(winner==1?880:220)}
 const inside=(x,z)=>Math.abs(x)<=3.1&&Math.abs(z)<=6.75;
 function landing(){const t=(v.y+Math.sqrt(Math.max(0,v.y*v.y+2*G*(ball.position.y-R))))/G;
@@ -860,6 +888,7 @@ function move(p,x,z,speed,dt){
  return d>.001?dx/d*m/dt/speed:0}
 const keys={};
 function tap(){
+ if(bisita()){ipadala({t:'tap'});return}
  if(state=='end'){score[1]=score[-1]=0;server=1;setup()}
  else if(state=='serve'&&server==1&&wait<.9){ball.sx=ball.position.x;hit(1,me)}}
 let drag;
@@ -880,6 +909,47 @@ CH.forEach((c,i)=>{const b=document.createElement('button'),t=document.createEle
  b.append(t,c[0].split(' ').pop());b.setAttribute('aria-label',c[0]);b.onclick=()=>choose(i,!!c[6]);list.append(b)});
 ENV.forEach((e,i)=>{const b=document.createElement('button');b.textContent=e[0];b.onclick=()=>{setEnv(i);mark()};$('envs').append(b)});
 const mark=()=>[...$('envs').children].forEach((b,i)=>b.classList.toggle('on',i==env));mark();
+// ===== 1v1 online: room code, ang gumawa ng room ang referee =====
+let net=null,mx2=0,rx=0,rz=-6.9,huli=0,snap=null;
+const bisita=()=>!!net&&!net.host,vsm=t=>$('vsmsg').textContent=t;
+function ipadala(m){if(net&&net.c&&net.c.open)net.c.send(m)}
+function putol(){if(!net)return;const n=net;net=null;snap=null;try{n.peer.destroy()}catch(e){}}
+CH.forEach((c,i)=>$('vsch').add(new Option(c[0],i)));
+$('vs').onclick=()=>{$('room').hidden=false;$('help').hidden=$('devinfo').hidden=true;$('vsch').value=pickMe;$('bigcode').hidden=true;vsm('')};
+$('isara').onclick=()=>{putol();$('room').hidden=true};
+function kargaPeer(fn){if(/claude/i.test(location.hostname)){vsm('Sa Vercel link lang gagana ang 1v1, hindi sa preview.');return}
+ if(window.Peer)return fn();vsm('Kumokonekta…');const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js';sc.onload=fn;sc.onerror=()=>vsm('Walang koneksyon. Subukan ulit.');document.head.append(sc)}
+function ihanda(){$('bigcode').hidden=true;try{ac=ac||new AudioContext();ac.resume()}catch(e){}putol();pickMe=+$('vsch').value;saya=!!CH[pickMe][6]}
+function kabit(c){net.c=c;c.on('data',tanggap);c.on('close',()=>{if(net){home();$('room').hidden=false;vsm('Umalis ang kalaban.')}})}
+$('host').onclick=()=>{ihanda();kargaPeer(()=>{const code=String(1000+Math.random()*9000|0),peer=new Peer('pikulball-vs-'+code);net={peer,host:true,c:null};
+ peer.on('open',()=>{$('bigcode').textContent=code;$('bigcode').hidden=false;vsm('Ibigay ang code sa kalaban at maghintay.')});
+ peer.on('connection',c=>{if(net.c)return c.close();kabit(c)});peer.on('error',()=>vsm('Nagka-error. Pindutin ulit ang Gumawa.'))})};
+$('join').onclick=()=>{const code=$('code').value.trim();if(code.length!=4){vsm('Ilagay ang 4 na numero.');return}ihanda();kargaPeer(()=>{const peer=new Peer();net={peer,host:false,c:null};vsm('Sumasali…');
+ const hintay=setTimeout(()=>{if(net&&net.peer==peer&&!(net.c&&net.c.open)){putol();vsm('Hindi makakonekta. Subukan ang ibang WiFi.')}},15000);
+ peer.on('open',()=>{const c=peer.connect('pikulball-vs-'+code,{reliable:true});kabit(c);c.on('open',()=>{clearTimeout(hintay);ipadala({t:'hello',ch:pickMe})})});
+ peer.on('error',()=>{putol();vsm('Walang laban na may code na iyan.')})})};
+function umpisa(kalaban){pickAi=kalaban;build();score[1]=score[-1]=0;server=1;$('room').hidden=true;vsm('');rx=0;rz=-6.9}
+function tanggap(m){if(!net)return;
+ if(net.host){
+  if(m.t=='hello'){umpisa(m.ch);setup();view();ipadala({t:'start',ch:pickMe,env})}
+  else if(m.t=='move'){rx=Math.max(-4,Math.min(4,-m.x));rz=Math.max(-8,Math.min(-.6,-m.z))}
+  else if(m.t=='tap'){if(state=='end')tap();else if(state=='serve'&&server==-1&&wait<.9){ball.sx=ball.position.x;hit(-1,ai)}}
+  return}
+ if(m.t=='start'){umpisa(m.ch);setEnv(m.env);state='wait';view();hud()}
+ else if(m.t=='s')snap=m;
+ else if(m.t=='hit'){const p=m.s==1?ai:me;p.kind=p.next=m.k;p.swing=1;p.contact=new THREE.Vector3(-m.b[0],m.b[1],-m.b[2]);p.ct=1;putok(p.contact);pok(560);say(m.k.toUpperCase()+'!')}
+ else if(m.t=='point'){const w=-m.w;me.mood=m.p?w:0;ai.mood=m.p?-w:0;me.indak=ai.indak=((me.indak|0)+1)%4;if(m.p){if(w==1)me.rotation.y=Math.PI;kantyaw(w)}
+  say(m.why+'. '+(m.p?(w==1?'Puntos mo!':'Puntos ng kalaban.'):'Lipat ng serve.'));pok(w==1?880:220)}}
+// referee: magpadala ng kalagayan; bisita: sundan ito (baligtad ang panig)
+function sync(dt,now){if(!net||!net.c||!net.c.open)return;
+ if(net.host){if(now-huli<50)return;huli=now;ipadala({t:'s',st:state,sv:server,a:score[1],b:score[-1],bl:ball.position.toArray(),v:v.toArray(),h:[me.position.x,me.position.z],g:[ai.position.x,ai.position.z],l:last,n:bounces});return}
+ if(now-huli>=50){huli=now;ipadala({t:'move',x:target.x,z:target.y})}
+ if(!snap)return;const m=snap,k=Math.min(1,dt*18),bago=m.st!=state;
+ if(bago){if(m.st=='serve'){me.swing=ai.swing=me.prep=ai.prep=me.ct=ai.ct=0;me.mood=ai.mood=0;me.rotation.y=0;hush();me.position.set(-m.g[0],0,-m.g[1]);target.set(-m.g[0],-m.g[1]);ball.position.set(-m.bl[0],m.bl[1],-m.bl[2])}
+  state=m.st}
+ score[1]=m.b;score[-1]=m.a;server=-m.sv;last=-m.l;bounces=m.n;v.set(-m.v[0],m.v[1],-m.v[2]);
+ ball.position.lerp(new THREE.Vector3(-m.bl[0],m.bl[1],-m.bl[2]),k);ai.position.x+=(-m.h[0]-ai.position.x)*k;ai.position.z+=(-m.h[1]-ai.position.z)*k;
+ if(bago){hud();if(state=='serve')say(server==1?'Ikaw ang serve. Mag-tap.':'Serve ng kalaban…');if(state=='end')say((score[1]>score[-1]?'Panalo ka! ':'Talo ka.')+' Mag-tap para umulit.')}}
 let lvl=1;[...$('lvl').children].forEach((b,i,all)=>b.onclick=()=>{lvl=i;[...$('lvl').children].forEach((x,j)=>x.classList.toggle('on',j==i))});
 [...$('tabs').children].forEach((b,i)=>b.onclick=()=>{[...$('tabs').children].forEach((x,j)=>x.classList.toggle('on',j==i));document.querySelectorAll('.pane').forEach((p,j)=>p.hidden=j!=i)});
 const lipat=d=>{const i=(pickMe+d+CH.length)%CH.length;choose(i,!!CH[i][6]);list.children[i].scrollIntoView({block:'nearest',inline:'center'})};
@@ -887,18 +957,18 @@ $('prev').onclick=()=>lipat(-1);$('next').onclick=()=>lipat(1);
 function choose(i,s){hush();pickMe=i;saya=s;$('name').textContent=CH[i][0];$('bio').textContent=BIO[i];if(pickAi==i)pickAi=(i+1)%CH.length;build();lobbyPos();view();me.swing=1;
  [...list.children].forEach((b,j)=>b.classList.toggle('on',j==i));$('o0').classList.toggle('on',!s);$('o1').classList.toggle('on',s)}
 function lobbyPos(){me.position.set(0,0,6.9);me.rotation.y=Math.PI;target.set(0,6.9)}
-function home(){hush();state='home';say('');v.set(0,0,0);me.position.set(-1.4,0,4.2);me.rotation.y=-.37;target.set(-1.4,4.2);ai.position.set(1.6,0,-3.5);ai.rotation.y=2.77;view()}
+function home(){putol();hush();state='home';say('');v.set(0,0,0);me.position.set(-1.4,0,4.2);me.rotation.y=-.37;target.set(-1.4,4.2);ai.position.set(1.6,0,-3.5);ai.rotation.y=2.77;view()}
 $('play').onclick=()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}pok(700);lobby();talk(pickMe,'Tara, laro na!');t2=setTimeout(()=>$('say').hidden=true,2500)};
 $('dev').onclick=()=>{$('help').hidden=true;$('devinfo').hidden=!$('devinfo').hidden};
 $('how').onclick=()=>{$('devinfo').hidden=true;$('help').hidden=!$('help').hidden};
-let mute=false;$('snd').onclick=()=>{mute=!mute;hush();$('snd').textContent=mute?'🔇 Music: Off':'🔊 Music: On'};
+let mute=false;$('snd').onclick=()=>{mute=!mute;hush();$('snd').textContent=mute?'Music: Off':'Music: On'};
 // masiglang background music
 let nota=0;setInterval(()=>{if(!ac||mute||ac.state!='running'||document.hidden)return;
  const tugtog=(f,vol,dur,type)=>{const o=ac.createOscillator(),a=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.value=f;a.gain.setValueAtTime(vol,n);a.gain.exponentialRampToValueAtTime(.001,n+dur);o.connect(a).connect(ac.destination);o.start();o.stop(n+dur)};
  const h=[523,659,784,659,880,784,659,587,523,587,659,784,698,659,587,0][nota%16];if(h)tugtog(h,.05,.22,'triangle');
  if(nota%2==0)tugtog([131,131,175,196][(nota>>2)%4],.09,.3,'sine');nota++},230);
 $('hb').onclick=()=>home();
-function lobby(){hush();state='menu';score[1]=score[-1]=0;server=1;say('');ball.position.set(0,1,6.9);v.set(0,0,0);view();lobbyPos()}
+function lobby(){putol();hush();state='menu';score[1]=score[-1]=0;server=1;say('');ball.position.set(0,1,6.9);v.set(0,0,0);view();lobbyPos()}
 const stage=new THREE.Group();scene.add(stage);
  cyl(.85,.95,.08,0x241d55,0,.0,6.9,stage);const glow=mesh(new THREE.TorusGeometry(.88,.028,8,48),0xe6ff3d,0,.05,6.9,stage,{emissive:0x8a9b12});glow.rotation.x=Math.PI/2;
 function view(){const m=state=='menu',h=state=='home';$('home').hidden=!h;$('hb').hidden=!m;stage.visible=$('title').hidden=m;$('title').hidden=!m;$('start').hidden=!m;['score','bar','back'].forEach(i=>$(i).hidden=m||h);
@@ -921,20 +991,21 @@ renderer.setAnimationLoop(now=>{
  if(state!='serve'&&state!='menu'&&state!='home'){target.x+=kx*6*dt;target.y+=kz*6*dt}
  target.x=Math.max(-4,Math.min(4,target.x));target.y=Math.max(.6,Math.min(8,target.y));
  mx=move(me,target.x,target.y,5.5,dt);
- if(state=='serve'&&server==-1&&wait<0){ball.sx=ball.position.x;hit(-1,ai)}
- if(state=='rally'){
+ if(!net&&state=='serve'&&server==-1&&wait<0){ball.sx=ball.position.x;hit(-1,ai)}
+ if(net&&net.host&&state!='serve')mx2=move(ai,rx,rz,5.5,dt);
+ if(state=='rally'&&!bisita()){
   for(let i=0;i<4&&state=='rally';i++)step(dt/4);
   if(state=='rally'){tryHit(1,me);tryHit(-1,ai)}
   let ax=0,az=-5.5;
   if(last==1){const[lx,lz,t]=landing();
    if(!bounces){ax=lx+v.x*.3;az=Math.max(-8,Math.min(-1,lz+v.z*.3))}else{ax=ball.position.x+v.x*.2;az=Math.min(-.8,ball.position.z+v.z*.2)}}
-  move(ai,ax,az,[2.7,4,5.3][lvl],dt);
- }else if(state=='over'){step2(dt);if(wait<0)setup()}
+  if(!net)move(ai,ax,az,[2.7,4,5.3][lvl],dt);
+ }else if(state=='over'&&!bisita()){step2(dt);if(wait<0)setup()}
  if(state=='menu'){me.rotation.y=Math.PI+Math.sin(now*.0007)*.5;const T=now/2600,n=['drive','lob','dink'][Math.floor(T)%3],d=T%1<.45;
   if(d)me.next=n;else if(me.demo){me.kind=me.next;me.swing=1}me.demo=d}else me.demo=false;if(state=='home'){const a=Math.sin(now*.00015)*.55;cam.position.set(Math.sin(a)*13,4.6,Math.cos(a)*13);cam.lookAt(0,.8,0);
   const t=(now%2400)/2400,u=t<.5?t*2:2-t*2;ball.position.set(-1+2.2*u,1+Math.sin(u*Math.PI)*1.8,3.6-6.4*u);
   if(Math.abs(u-.03)<.02)me.swing=me.swing||1;if(Math.abs(u-.97)<.02)ai.swing=ai.swing||1}
- animate(me,1,dt,now);animate(ai,-1,dt,now);effects(me,now);kurap(me,now);kurap(ai,now);live.forEach(fn=>fn(now));bolaFx(now);bula();moveFans(now);effects(ai,now);
+ animate(me,1,dt,now);animate(ai,-1,dt,now);effects(me,now);sync(dt,now);kurap(me,now);kurap(ai,now);live.forEach(fn=>fn(now));bolaFx(now);bula();moveFans(now);effects(ai,now);
  for(let i=7;i>0;i--)trail[i].position.copy(trail[i-1].position);
  trail[0].position.copy(ball.position);
  ring.visible=state=='rally'&&!bounces;
