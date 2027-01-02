@@ -323,7 +323,7 @@ const CH=[
 ['Berto Kulangot',0x7cb342,0xc98f6b,0x1c1410,'spike','kulangot'],
 ['Tasyo Tuli',0x2196f3,0xb87c55,0x1c1410,'cap','tuwalya'],
 ['Kulas Kulambo',0x80cbc4,0x9c6644,0x1c1410,'flat','kulambo'],
-['Pedring Panot',0xff9800,0xd9a066,0x444444,'panot','bigote'],
+['Allen Kalbo',0xff9800,0xd9a066,0x444444,'panot','bigote'],
 ['Gardo Galis',0x8d6e63,0xc98f6b,0x2b1a12,'spike','galis'],
 ['Ompong Utot',0x9ccc65,0xb87c55,0x1c1410,'flat','utot'],
 ['Dencio Duling',0x7e57c2,0xd9a066,0x1c1410,'cap','duling'],
@@ -338,10 +338,12 @@ const CH=[
 ['Gorgonia Gurang',0x90a4ae,0xe0ac80,0xd8d8d8,'bun','salamin',1],
 ['Dodong Giling',0xff4fa3,0xb87c55,0x2b1a12,'spike','shades'],
 ['Jose Rizz',0x2b2f45,0xc98f6b,0x0f0a08,'flat','rizz'],
-['Damby',0xf4f4f4,0xc98f6b,0x1c1410,'flat','damby']];
+['Damby',0xf4f4f4,0xc98f6b,0x1c1410,'short','damby'],
+['Manong Idoy',0x9a8a6a,0xa86f4a,0x1c1410,'short','idoy'],
+['Cong. Bu Waya',0xefe6cc,0xc98f6b,0x0f0b0a,'flat','buwaya']];
 const FACE=[[1,.96,.16,1.05,1.1,24,0,1.35,1.15,'f'],[.9,1.06,.28,.95,.95,23,-3,1,.95,'m'],[.88,1.1,.34,.85,.8,22,4,.85,.85,'b'],[1.04,.95,.1,.85,.75,25,5,1.4,1.1,'gs'],
  [.96,1,.22,.9,.85,24,3,1.15,1,'bs'],[1.07,.92,.04,.8,.8,26,-4,1.45,1.25,'s'],[.93,1.03,.26,1.2,1.15,25,-5,1.05,.9,'f'],[.98,.98,.18,1.1,1.05,22,-6,1.3,.8,'b'],[1.02,.97,.12,.95,.9,26,2,1.2,1.2,'s'],
- [1.05,.93,.16,.9,.95,24,2,1.15,1.1,'gm'],[.99,.97,.3,1.15,1.2,25,-3,.85,1.2,''],[.91,1.05,.4,1,.9,22,-5,.8,.85,'b'],[.95,1.02,.36,1.15,1.15,24,0,.9,1,'f'],[1.06,.91,.18,1.05,.7,26,3,1.05,1.15,'b'],[.89,1.08,.44,.9,.85,23,6,.95,.9,'m'],[.97,.98,.22,.85,.7,23,-2,1.25,.8,'gb'],[.95,1.04,.24,1.05,1,24,1,1,1.2,'s'],[.95,1.02,.24,1,.95,23,1,.95,.9,''],[1.02,.98,.14,1.05,1.05,25,-3,1.1,1.1,'s']];
+ [1.05,.93,.16,.9,.95,24,2,1.15,1.1,'gm'],[.99,.97,.3,1.15,1.2,25,-3,.85,1.2,''],[.91,1.05,.4,1,.9,22,-5,.8,.85,'b'],[.95,1.02,.36,1.15,1.15,24,0,.9,1,'f'],[1.06,.91,.18,1.05,.7,26,3,1.05,1.15,'b'],[.89,1.08,.44,.9,.85,23,6,.95,.9,'m'],[.97,.98,.22,.85,.7,23,-2,1.25,.8,'gb'],[.95,1.04,.24,1.05,1,24,1,1,1.2,'s'],[.95,1.02,.24,1,.95,23,1,.95,.9,''],[1.02,.98,.14,1.05,1.05,25,-3,1.1,1.1,'s'],[1.02,.99,.1,.95,.85,25,3,1.3,1.15,'sg'],[1.08,.94,.04,.85,.8,26,4,1.45,1.35,'b']];
 function faceCanvas([,,SK,hc,,tag,fem],pikit){
  const F=FACE[CH.findIndex(q=>q[5]==tag)],c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d'),hex=n=>'#'+n.toString(16).padStart(6,'0');
  const oval=(a,b,w,h,col)=>{x.fillStyle=col;x.beginPath();x.ellipse(a,b,w,h,0,0,7);x.fill()};
@@ -366,6 +368,12 @@ function faceCanvas([,,SK,hc,,tag,fem],pikit){
  if(d.includes('m'))oval(408,160,2.6,2.6,'#3b1d14');
  if(d.includes('f'))for(let k=0;k<22;k++)oval(350+(k*37)%70,136+(k*13)%14,1.2,1.2,'#7a3b2088');
  if(d.includes('s'))for(let k=0;k<260;k++){const a=350+(k*53)%68,b=150+(k*29)%34;if(Math.abs(a-384)>20||Math.abs(b-164)>10)oval(a,b,.8,.8,'#1c141060')}
+ if(tag=='idoy'){ // mukhang lasing: mapungay na mata, namumulang pisngi at ilong
+  [-1,1].forEach(k=>{const e=384+k*F[5],y=k<0?119:123;soft(384+k*38,142,30,'#e0303088');
+   if(!pikit){x.fillStyle=hex(SK);x.beginPath();x.moveTo(e-19,y);x.quadraticCurveTo(e,y+3,e+19,y);x.quadraticCurveTo(e+17,103,e,102);x.quadraticCurveTo(e-17,103,e-19,y);x.fill();
+    curve(e-18,y,e,y+4,e+18,y,3.6,'#2a1208');curve(e-14,y-8,e,y-12,e+14,y-8,1.2,'#6a302080');curve(e-11,y+3,e-6,y+4,e-2,y+3,1,'#c0303090')}
+   curve(e-13,137,e,144,e+13,137,2,'#7a3a6080')});
+  soft(384,140,20,'#e0303070')}
  x.save();x.translate(384,163);x.scale(F[8]*.78,.82);x.translate(-384,-163);
  const lip=fem?'#d6245a':'#7a2b25';
  if(tag=='chismis'){oval(384,164,17,14,lip);oval(384,166,11,9,'#3a0a10')}
@@ -424,6 +432,52 @@ function decorate(p,[,col,SK,hc,hair,tag,fem],saya){
  p.fx=[];const fly=tag=='bangaw'?[0x111111,.035,3]:tag=='utot'?[0xaed581,.11,5]:tag=='pawis'?[0x81d4fa,.035,6]:0;
  if(tag=='bangaw')for(let i=0;i<4;i++)p.fx.push(gawaBangaw(p));else if(fly)for(let i=0;i<fly[2];i++){const m=put(fly[1],fly[0],0,0,0,tag=='pawis'?H:p);if(tag=='pawis')m.geometry=new THREE.LatheGeometry([[0,-.016],[.011,-.012],[.014,-.002],[.009,.012],[.003,.024],[0,.03]].map(v=>new THREE.Vector2(...v)),16);m.material.transparent=true;m.material.opacity=tag=='utot'?.5:tag=='pawis'?.85:1;m.castShadow=false;p.fx.push(m)}
  p.tag=tag;
+ if(tag=='buwaya'){ // barong na may burda, itim na slacks at sapatos, gintong relo, at maleta
+  const cv=document.createElement('canvas');cv.width=cv.height=512;const x=cv.getContext('2d');x.fillStyle='#f3ecd6';x.fillRect(0,0,512,512);
+  x.strokeStyle='#d9cfae';x.lineWidth=1;for(let i=96;i<420;i+=7){x.beginPath();x.moveTo(i,0);x.lineTo(i,512);x.stroke()}
+  x.strokeStyle=x.fillStyle='#b59d62';x.lineWidth=2;[-1,1].forEach(k=>{for(let y=70;y<390;y+=26){const a=256+k*30;x.beginPath();x.moveTo(a,y);x.quadraticCurveTo(a+k*14,y+6,a,y+13);x.quadraticCurveTo(a-k*14,y+20,a,y+26);x.stroke();x.beginPath();x.arc(a+k*10,y+5,3,0,7);x.fill()}x.beginPath();x.moveTo(256+k*50,60);x.lineTo(256+k*50,400);x.stroke()});
+  x.beginPath();x.moveTo(256,30);x.lineTo(256,300);x.stroke();[70,120,170,220].forEach(y=>{x.beginPath();x.arc(256,y,5,0,7);x.fill()});x.fillStyle='#ffffff';[-1,1].forEach(k=>{x.beginPath();x.moveTo(256,30);x.lineTo(256+k*44,26);x.lineTo(256+k*24,68);x.closePath();x.fill();x.stroke()});
+  const tx=new THREE.CanvasTexture(cv),damit=m=>{m.material.map=tx;m.material.color.set(0xffffff)};
+  T.children.filter(m=>m.geometry&&m.geometry.type=='LatheGeometry').forEach(damit);
+  E.forEach(a=>{cyl(.095,.075,.31,col,0,-.155,0,a.sh);cyl(.076,.058,.26,col,0,-.125,0,a.el)});
+  const relo=mesh(new THREE.TorusGeometry(.055,.014,8,24),0xffc933,0,-.25,0,E[0].el);relo.rotation.x=Math.PI/2;
+  p.legs.forEach(g=>{cyl(.108,.082,.39,0x17171d,0,-.19,0,g.hip);mesh(new THREE.SphereGeometry(.083,20,14),0x17171d,0,0,0,g.knee);cyl(.083,.066,.34,0x17171d,0,-.17,0,g.knee);g.ankle.children.forEach(m=>{if(m.material)m.material.color.set(0x140d0a)})});
+  }
+ if(tag=='idoy'){nose.material.color.set(0xc9564a);
+  // damit pambukid: kupas at may tagpi na kamiseta, nakatuping pantalon, at pamunas sa balikat
+  {const cv=document.createElement('canvas');cv.width=cv.height=256;const x=cv.getContext('2d');x.fillStyle='#b9a983';x.fillRect(0,0,256,256);
+   x.strokeStyle='#5a4a30';x.lineWidth=3;x.beginPath();x.moveTo(128,20);x.lineTo(128,110);x.stroke();[40,66,92].forEach(b=>{x.fillStyle='#3b2a18';x.beginPath();x.arc(128,b,4,0,7);x.fill()});
+   const tx=new THREE.CanvasTexture(cv),damit=m=>{m.material.map=tx;m.material.color.set(0xffffff)};
+   T.children.filter(m=>m.geometry&&m.geometry.type=='LatheGeometry').forEach(damit);E.forEach(a=>damit(cyl(.096,.08,.21,col,0,-.1,0,a.sh)))}
+  if(!saya)p.legs.forEach(g=>{cyl(.106,.082,.39,0x4a4436,0,-.19,0,g.hip);mesh(new THREE.SphereGeometry(.083,20,14),0x4a4436,0,0,0,g.knee);cyl(.084,.078,.17,0x4a4436,0,-.08,0,g.knee);
+   const tupi=mesh(new THREE.TorusGeometry(.076,.018,8,24),0x5c5543,0,-.17,0,g.knee);tupi.rotation.x=Math.PI/2;g.ankle.children.forEach(m=>{if(m.material)m.material.color.set(0x5a3a22)})});
+  {const tc=document.createElement('canvas');tc.width=64;tc.height=256;const x=tc.getContext('2d');x.fillStyle='#f3efe2';x.fillRect(0,0,64,256);x.fillStyle='#c0392b';[18,30,222,234].forEach(b=>x.fillRect(0,b,64,6));
+   // pamunas na nakalapat sa mismong hubog ng dibdib, balikat at likod
+   const Pr=[[0,.19],[.12,.175],[.26,.2],[.42,.252],[.52,.255],[.6,.19],[.645,.08]],r=y=>{let k=1;while(k<Pr.length-1&&y>Pr[k][0])k++;const[a,ra]=Pr[k-1],[b,rb]=Pr[k];return ra+(rb-ra)*Math.max(0,Math.min(1,(y-a)/(b-a)))};
+   const C=8,N=24,P=[],U=[],I=[];
+   for(let j=0;j<=C;j++){const px=.075+j/C*.095;let taas=.52;while(taas<.644&&r(taas+.002)>px+.004)taas+=.002;
+    for(let i=0;i<=N*2;i++){const harap=i<=N,u=harap?i/N:(N*2-i)/N,ilalim=harap?.28:.36,y=ilalim+(taas-ilalim)*Math.sin(u*Math.PI/2),rr=r(y),z=.72*Math.sqrt(Math.max(0,rr*rr-px*px))+.011;
+     P.push(px,y+(u>.9?(u-.9)*.14:0),i==N?0:harap?-z:z);U.push(j/C,i/(N*2))}}
+   for(let j=0;j<C;j++)for(let i=0;i<N*2;i++){const a=j*(N*2+1)+i,b=a+N*2+1;I.push(a,a+1,b,a+1,b+1,b)}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();
+   mesh(g,0xffffff,0,0,0,T,{map:new THREE.CanvasTexture(tc),side:THREE.DoubleSide})}  const tali=mesh(new THREE.TorusGeometry(.2,.018,8,40),0x5a3a1a,0,.07,0,p.hips);tali.rotation.x=Math.PI/2;tali.scale.y=.78;
+  const sd=new THREE.Group();sd.position.set(-.235,.05,.02);sd.rotation.set(-.35,0,-.16);p.hips.add(sd);
+  box(.035,.4,.085,0x8a5a2b,0,-.22,0,sd);box(.042,.025,.092,0x3b2412,0,-.08,0,sd);box(.042,.025,.092,0x3b2412,0,-.34,0,sd);box(.045,.02,.1,0xb9b9b9,0,-.01,0,sd);cyl(.022,.026,.14,0x3b2412,0,.07,0,sd);put(.028,0x3b2412,0,.145,0,sd);
+  const bote=new THREE.Group();T.add(bote);p.loli=bote;
+  // boteng salamin na may mapulang tuba, bula, tapon na corcho at etiketang papel
+  const salamin=(r1,r2,h,y)=>mesh(new THREE.CylinderGeometry(r1,r2,h,32),0x9fd8b0,0,y,0,bote,{transparent:true,opacity:.38,depthWrite:false,emissive:0x123322});
+  const tuba=(g,x,y,z)=>{const m=mesh(g,0xb5451f,x,y,z,bote,{emissive:0x2a0c02});m.castShadow=false;return m};
+  p.likido=tuba(new THREE.CylinderGeometry(.042,.042,1,28).translate(0,.5,0),0,-.06,0);p.sonLeeg=tuba(new THREE.CylinderGeometry(.012,.012,.1,16),0,.155,0);p.sonLeeg.visible=false;
+  p.bula=mesh(new THREE.CylinderGeometry(.041,.041,.012,28),0xf6d9b8,0,.06,0,bote);
+  p.bulbol=[0,1,2,3].map(()=>mesh(new THREE.SphereGeometry(.007,10,8),0xffe6c8,0,0,0,bote,{transparent:true,opacity:.85}));
+  p.lalamunan=put(.022,SK,0,.69,-.085,T);
+  salamin(.047,.047,.15,.015);salamin(.017,.047,.05,.115);salamin(.015,.017,.07,.175);
+  const labi=mesh(new THREE.TorusGeometry(.017,.005,8,24),0x8fcfa6,0,.21,0,bote);labi.rotation.x=Math.PI/2;
+  box(.007,.12,.004,0xffffff,-.028,.01,-.04,bote);
+  const cv=document.createElement('canvas');cv.width=256;cv.height=64;const x=cv.getContext('2d');x.fillStyle='#c9a26a';x.fillRect(0,0,256,64);x.fillStyle='#4a2408';x.font='900 36px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('TUBA',64,34);x.fillText('TUBA',192,34);
+  cyl(.0485,.0485,.048,0xffffff,0,-.008,0,bote).material.map=new THREE.CanvasTexture(cv);
+  E[0].hand.children.forEach(k=>{if(k.isGroup)k.visible=false});
+  [-.04,-.012,.016].forEach(y=>{const d=mesh(new THREE.TorusGeometry(.054,.013,10,28,4.6),SK,0,y,0,bote);d.rotation.x=Math.PI/2})}
  if(tag=='muta'){ // malutong na muta sa sulok ng mata, at talukap para sa pagkusot
   p.muta=[-1,1].map(k=>{const g=new THREE.Group();H.add(g);
    [[0,0,.0095,0xe9d44a],[.009,-.005,.0065,0xcdb83a],[-.006,-.008,.005,0xf5e77a]].forEach(([a,b,r,c])=>mesh(new THREE.IcosahedronGeometry(r,0),c,k*(.033+a),.146+b,-.197,g,{emissive:0x3a3200}));
@@ -436,7 +490,18 @@ function decorate(p,[,col,SK,hc,hair,tag,fem],saya){
   kahon(.3,.38,.09,.05,0xd7263d,.35,.2);kahon(.23,.17,.04,.04,0x1d4ed8,.27,.31);
   box(.18,.008,.006,0xffd60a,0,.335,.377,T);box(.018,.035,.008,0xffd60a,.075,.317,.38,T);box(.24,.008,.006,0xffd60a,0,.46,.318,T);
   const hawak=mesh(new THREE.TorusGeometry(.045,.012,10,24,Math.PI),0xa81c30,0,.565,.245,T);hawak.scale.y=.8;
-  [-.12,.12].forEach(x=>mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[x,.48,.21],[x,.62,.15],[x*1.15,.665,0],[x*1.15,.6,-.14]].map(v=>new THREE.Vector3(...v))),24,.018,8),0xa81c30,0,0,0,T));
+  // isang buong strap bawat balikat: mula bag, lampas balikat, pababa sa harap, paikot sa tagiliran pabalik sa bag
+  {const Pr=[[0,.19],[.12,.175],[.26,.2],[.42,.252],[.52,.255],[.6,.19],[.645,.08]],r=y=>{let k=1;while(k<Pr.length-1&&y>Pr[k][0])k++;const[a,ra]=Pr[k-1],[b,rb]=Pr[k];return ra+(rb-ra)*Math.max(0,Math.min(1,(y-a)/(b-a)))},
+   z=(x,y)=>.72*Math.sqrt(Math.max(0,r(y)*r(y)-x*x))+.01,C=4,N=20;
+   [-1,1].forEach(k=>{const P=[],I=[];let M=0;
+    for(let j=0;j<=C;j++){const px=.095+j/C*.042;let taas=.52;while(taas<.644&&r(taas+.002)>px+.004)taas+=.002;const q=[];
+     q.push([px,.45,.215]);for(let i=0;i<=N;i++){const y=.5+(taas-.5)*Math.sin(i/N*Math.PI/2);q.push([px,y,z(px,y)])}
+     q.push([px,taas+.012,0]);for(let i=0;i<=N*2;i++){const y=taas+(.22-taas)*(1-Math.cos(i/(N*2)*Math.PI/2));q.push([px,y,-z(px,y)])}
+     const gilid=r(.2)+.008;q.push([gilid*.82,.2-j/C*.03,-.09],[gilid+.004,.19-j/C*.03,0],[gilid*.82,.2-j/C*.03,.11],[px,.22-j/C*.03,.215]);
+     M=q.length;q.forEach(([a,b,c])=>P.push(k*a,b,c))}
+    for(let j=0;j<C;j++)for(let i=0;i<M-1;i++){const a=j*M+i,b=a+M;I.push(a,a+1,b,a+1,b+1,b)}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();
+    mesh(g,0xa81c30,0,0,0,T,{side:THREE.DoubleSide})})}
   put(.024,0x35e0d0,.12,.27,.385,T);
   // uniform na nakapinta mismo sa katawan
   {const cv=document.createElement('canvas');cv.width=cv.height=512;const x=cv.getContext('2d'),P=[0,0,.12,.26,.42,.52,.6,.64,.645],
@@ -444,7 +509,7 @@ function decorate(p,[,col,SK,hc,hair,tag,fem],saya){
    guhit=(c,w,pts)=>{x.strokeStyle=c;x.lineWidth=w;x.lineJoin='round';x.beginPath();pts.forEach(([a,b])=>x.lineTo(X(a),Y(b)));x.stroke()},
    hugis=(c,pts)=>{x.fillStyle=c;x.beginPath();pts.forEach(([a,b])=>x.lineTo(X(a),Y(b)));x.fill();x.strokeStyle='#9aa0b4';x.lineWidth=3;x.closePath();x.stroke()};
    x.fillStyle='#f6f6f2';x.fillRect(0,0,512,512);
-   [-1,1].forEach(k=>guhit('#a81c30',20,[[k*.15,.62],[k*.135,.2]]));
+   
    guhit('#b8bccb',3,[[0,.56],[0,.03]]);[.48,.38,.2,.1].forEach(h=>{x.fillStyle='#8a90a6';x.beginPath();x.arc(X(0),Y(h),5,0,7);x.fill()});
    [-1,1].forEach(k=>hugis('#ffffff',[[0,.56],[k*.035,.63],[k*.11,.61],[k*.075,.53]]));
    hugis('#eeeee8',[[.045,.44],[.12,.44],[.12,.35],[.045,.35]]);x.fillStyle='#1d3f8f';x.beginPath();x.arc(X(.083),Y(.4),12,0,7);x.fill();
@@ -455,6 +520,14 @@ function decorate(p,[,col,SK,hc,hair,tag,fem],saya){
    const tx=new THREE.CanvasTexture(cv);T.children.filter(m=>m.geometry&&m.geometry.type=='LatheGeometry').forEach(m=>{m.material.map=tx;m.material.color.set(0xffffff)})}
   E.forEach(a=>cyl(.093,.08,.17,col,0,-.08,0,a.sh));
   p.legs.forEach(g=>{cyl(.105,.092,.26,0x1d2a5c,0,-.12,0,g.hip);cyl(.07,.056,.24,0xffffff,0,-.23,0,g.knee);g.ankle.children.forEach(m=>{if(m.material)m.material.color.set(0x17110d)})});
+  // sombrerong pambata na may elisi
+  const som=new THREE.Group();som.position.set(0,.152,.004);som.rotation.x=.2;H.add(som);
+  [0xe53935,0xffd60a,0x1e88e5,0x43a047,0xe53935,0xffd60a].forEach((c,i)=>mesh(new THREE.SphereGeometry(.214,16,20,i*Math.PI/3,Math.PI/3,0,1.22),c,0,0,0,som,{side:2}));
+  const laylayan=mesh(new THREE.TorusGeometry(.2,.012,10,48),0x1d3f8f,0,.074,0,som);laylayan.rotation.x=Math.PI/2;
+  const visera=mesh(new THREE.CylinderGeometry(.095,.095,.012,32),0x1e88e5,0,.074,-.2,som);visera.scale.z=.8;visera.rotation.x=-.12;
+  cyl(.008,.012,.08,0xdddddd,0,.25,0,som);p.elisi=new THREE.Group();p.elisi.position.set(0,.295,0);som.add(p.elisi);
+  mesh(new THREE.SphereGeometry(.022,16,12),0xffd60a,0,0,0,p.elisi);
+  [-1,1].forEach(k=>{const talim=mesh(new THREE.SphereGeometry(.07,20,12),k<0?0xe53935:0x43a047,k*.085,0,0,p.elisi);talim.scale.set(1.15,.07,.38);talim.rotation.x=k*.35});
   // lollipop na hawak at dinidilaan, at dila
   const loli=new THREE.Group();T.add(loli);p.loli=loli;cyl(.009,.009,.18,0xffffff,0,.05,0,loli);
   [[.068,0xff4f8b],[.046,0xffffff],[.025,0xff4f8b]].forEach(([r,c],i)=>{const m=mesh(new THREE.CylinderGeometry(r,r,.024+i*.006,28),c,0,.15,0,loli);m.rotation.x=Math.PI/2});
@@ -548,7 +621,39 @@ function gawaBangaw(p){const g=new THREE.Group();p.add(g);g.scale.setScalar(1.25
 function kurap(p,t){if(!p.ulo){p.ulo=p.head.children.find(m=>m.material&&m.material.map);p.dilatMata=p.ulo.material.map;p.pikitMata=new THREE.CanvasTexture(faceCanvas(p.c,true));p.kurapAt=t+Math.random()*3000}
  const u=t-p.kurapAt;p.ulo.material.map=u>=0&&u<130?p.pikitMata:p.dilatMata;
  if(u>=130)p.kurapAt=t+(Math.random()<.15?140:1800+Math.random()*3500)}
+// limang galon ng tuba na pang-display sa likod ni Idoy (lobby lang)
+let galon;
+function mgaGalon(){const kita=state=='menu'&&CH[pickMe][5]=='idoy';if(!kita){if(galon)galon.visible=false;return}
+ if(!galon){galon=new THREE.Group();scene.add(galon);
+  const cv=document.createElement('canvas');cv.width=256;cv.height=64;const x=cv.getContext('2d');x.fillStyle='#c9a26a';x.fillRect(0,0,256,64);x.fillStyle='#4a2408';x.font='900 36px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('TUBA',64,34);x.fillText('TUBA',192,34);const etiketa=new THREE.CanvasTexture(cv);
+  const L=p=>new THREE.LatheGeometry(p.map(v=>new THREE.Vector2(...v)),32);
+  [[-1.12,6.45,1],[-.72,5.95,1.08],[0,5.6,1.15],[.72,5.95,1.08],[1.12,6.45,1]].forEach(([gx,gz,k])=>{const q=new THREE.Group();q.position.set(gx,.04,gz);q.scale.setScalar(k);galon.add(q);
+   mesh(L([[0,.012],[.155,.012],[.175,.05],[.175,.25],[.13,.31],[0,.32]]),0xb5451f,0,0,0,q,{emissive:0x2a0c02});
+   mesh(L([[.16,0],[.19,.04],[.19,.28],[.15,.35],[.055,.4],[.05,.48]]),0x9fd8b0,0,0,0,q,{transparent:true,opacity:.34,depthWrite:false,side:THREE.DoubleSide,emissive:0x123322});
+   const labi=mesh(new THREE.TorusGeometry(.052,.012,10,28),0x8fcfa6,0,.48,0,q);labi.rotation.x=Math.PI/2;cyl(.05,.044,.06,0xb98a55,0,.505,0,q);
+   mesh(new THREE.CylinderGeometry(.192,.192,.1,32,1,true),0xffffff,0,.16,0,q,{map:etiketa});
+   const hawak=mesh(new THREE.TorusGeometry(.05,.012,8,20),0x6a4a2a,.085,.39,0,q);hawak.rotation.z=-.5;
+   box(.012,.17,.004,0xffffff,-.1,.18,.163,q).rotation.y=-.55})}
+ galon.visible=true}
+// mga maleta sa lobby ni Cong: isang pang-airport at mga lumang maleta sa magkabilang gilid
+let maletas;
+function mgaMaleta(){const kita=state=='menu'&&CH[pickMe][5]=='buwaya';if(!kita){if(maletas)maletas.visible=false;return}
+ if(!maletas){maletas=new THREE.Group();scene.add(maletas);
+  const kaha=(w,h,d,c,par)=>{const q=new THREE.Shape(),a=w/2,b=h/2,r=.04;q.moveTo(-a+r,-b);q.lineTo(a-r,-b);q.quadraticCurveTo(a,-b,a,-b+r);q.lineTo(a,b-r);q.quadraticCurveTo(a,b,a-r,b);q.lineTo(-a+r,b);q.quadraticCurveTo(-a,b,-a,b-r);q.lineTo(-a,-b+r);q.quadraticCurveTo(-a,-b,-a+r,-b);
+    return mesh(new THREE.ExtrudeGeometry(q,{depth:d,bevelEnabled:true,bevelThickness:.02,bevelSize:.015,bevelSegments:4}),c,0,0,-d/2,par)};
+  // lahat maletang pang-airport: harap, guhit, gulong, hawakang humahaba at tag
+  const airport=(x,z,c,guhit,laki,ikot)=>{const M=new THREE.Group();M.position.set(x,.04,z);M.rotation.y=ikot;M.scale.setScalar(laki);maletas.add(M);
+   kaha(.36,.5,.14,c,M).position.set(0,.34,-.07);
+   [-.09,-.03,.03,.09].forEach(a=>box(.018,.42,.014,guhit,a,.34,.091,M));box(.37,.03,.19,0x14202e,0,.34,0,M);
+   [-.13,.13].forEach(a=>[-.05,.05].forEach(b=>{const g=mesh(new THREE.CylinderGeometry(.032,.032,.03,18),0x111111,a,.045,b,M);g.rotation.z=Math.PI/2}));
+   [-.06,.06].forEach(a=>cyl(.01,.01,.2,0xb9c0c8,a,.69,0,M));box(.16,.036,.036,0x14202e,0,.8,0,M);box(.12,.028,.05,0x14202e,0,.615,0,M);
+   box(.055,.085,.008,0xffd60a,.11,.5,.1,M).rotation.z=.25;box(.09,.055,.008,0xffffff,-.06,.2,.1,M)};
+  airport(.66,6.95,0x1f5fa8,0x2f76c8,1,-.4);airport(-.68,6.95,0xc0392b,0xe0574a,.92,.4);
+  airport(-1.05,6.4,0x2e7d4f,0x46a06c,1.12,.3);airport(1.06,6.4,0x2b2b33,0x494956,1.1,-.3);
+  airport(-.6,5.85,0xd98c1f,0xf2ab45,1.05,.15);airport(.6,5.85,0x7b3fa0,0x9a5cc0,1,-.15);airport(0,5.5,0x3aa6a0,0x5cc5bf,1.15,0)}
+ maletas.visible=true}
 function effects(p,t){
+ if(p.elisi)p.elisi.rotation.y=t*(state=='over'&&p.mood>0?.04:.016);
  // sipon: dahan-dahang tumutulo, biglang sisinghutin, tapos tutulo ulit
  if(p.sipon){const u=(t%2600)/2600,singhot=u>.72;
   p.sipon.forEach((s,i)=>{const haba=(i?.085:.055),l=u<.72?.008+haba*Math.pow(u/.72,1.6):Math.max(.004,(haba+.008)*(1-(u-.72)/.12));
@@ -563,7 +668,7 @@ p.fx.forEach((m,i)=>{const a=t*.001*(p.tag=='bangaw'?5:1.2)+i*2.1;
   z=-Math.sqrt(Math.max(0,.0372-x*x-(y-.14)*(y-.14)))-.006;
   m.position.set(x,y-hulog*hulog*7,z-hulog*.15);m.scale.set(1,1+Math.min(u,.8)*.7,.7);m.material.opacity=.85*Math.min(1,u*8)*(1-hulog*4)}})}
 // paddle: sariling disenyo bawat karakter [tatak, ikalawang kulay, pattern]
-const PD={kulangot:['👃','#2f5d1e',0],tuwalya:['✂️','#0b3d91',1],kulambo:['🦟','#00695c',2],bigote:['☀️','#7a3b00',3],galis:['🩹','#4e342e',0],utot:['💨','#33691e',4],duling:['👀','#311b92',3],sipon:['🤧','#006064',4],pawis:['💦','#8e0000',1],bangaw:['🪰','#3e2723',2],chismis:['💋','#880e4f',0],pasma:['⚡','#004d40',1],langib:['✨','#f57f17',3],muta:['🌙','#4a148c',4],siko:['💪','#0d47a1',1],salamin:['👓','#37474f',2],shades:['🪩','#6a0050',3],rizz:['✒️','#6d4c1f',1],damby:['\ud83c\udf6d','#1d3f8f',0]};
+const PD={kulangot:['👃','#2f5d1e',0],tuwalya:['✂️','#0b3d91',1],kulambo:['🦟','#00695c',2],bigote:['☀️','#7a3b00',3],galis:['🩹','#4e342e',0],utot:['💨','#33691e',4],duling:['👀','#311b92',3],sipon:['🤧','#006064',4],pawis:['💦','#8e0000',1],bangaw:['🪰','#3e2723',2],chismis:['💋','#880e4f',0],pasma:['⚡','#004d40',1],langib:['✨','#f57f17',3],muta:['🌙','#4a148c',4],siko:['💪','#0d47a1',1],salamin:['👓','#37474f',2],shades:['🪩','#6a0050',3],rizz:['✒️','#6d4c1f',1],damby:['\ud83c\udf6d','#1d3f8f',0],idoy:['\ud83e\udd65','#5d3a1a',1],buwaya:['\ud83d\udc0a','#2f5d1e',3]};
 function paddleCanvas(c){const[icon,k,pat]=PD[c[5]],cv=document.createElement('canvas');cv.width=256;cv.height=320;const x=cv.getContext('2d'),col='#'+c[1].toString(16).padStart(6,'0');
  const g=x.createLinearGradient(0,0,256,320);g.addColorStop(0,col);g.addColorStop(1,k);x.fillStyle=g;x.fillRect(0,0,256,320);x.fillStyle=x.strokeStyle='#ffffff40';x.lineWidth=12;
  for(let i=0;i<14;i++){x.beginPath();
@@ -583,7 +688,7 @@ function paddle(h,c){
  cyl(.034,.034,.018,c[1],0,-.03,0,h);cyl(.03,.042,.04,0x15151c,0,-.19,0,h)}
 // hulma bawat karakter: [pisngi, haba ng baba, lapad ng noo, lapad ng katawan, laki ng tiyan]
 const HUG=[[.2,-.08,0,1.15,1.2],[-.06,.16,.02,.85,.85],[-.16,.32,0,.8,.78],[.12,0,.14,1.25,1.4],[-.12,.06,-.05,.95,.9],[.32,-.14,-.09,1.4,1.7],[-.08,.2,.12,.86,.83],[.14,-.1,.05,.95,1],[.02,.1,-.04,1.28,1.12],
- [.25,-.05,0,1.2,1.35],[.08,.15,-.06,1,1],[-.12,.22,.08,.8,.83],[.07,0,.05,.9,.88],[.3,-.13,-.07,1.35,1.55],[-.16,.3,.02,.78,.78],[-.09,-.08,.1,.95,1.15],[0,.08,0,1.05,1],[-.04,.05,.09,.95,.9],[.05,0,0,1.08,1.05]];
+ [.25,-.05,0,1.2,1.35],[.08,.15,-.06,1,1],[-.12,.22,.08,.8,.83],[.07,0,.05,.9,.88],[.3,-.13,-.07,1.35,1.55],[-.16,.3,.02,.78,.78],[-.09,-.08,.1,.95,1.15],[0,.08,0,1.05,1],[-.04,.05,.09,.95,.9],[.05,0,0,1.08,1.05],[0,0,0,1.15,1.15],[.25,0,0,1.38,1.65]];
 function hulmaKatawan(p,[,,,w,d]){p.lapad=[w,(w+d)/2];
  const laki=(par,x,z)=>par.children.filter(m=>m.isMesh).forEach(m=>{m.position.x*=x;m.position.z*=z;m.scale.x*=x;m.scale.z*=z});
  laki(p.torso,w,d);laki(p.hips,w,(w+d)/2);const s=Math.sqrt(w);
@@ -681,14 +786,32 @@ function kusot(p){const M=p.muta;if(!M)return;const t=performance.now(),u=(t%440
  sh.quaternion.slerp(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,-Math.cos(b),-Math.sin(b)),v.normalize()),w);el.rotation.x+=(e-el.rotation.x)*w;
  if(kuskos){p.head.rotation.set(-.06,0,mata?-.1:.1)}}
 // Damby: paminsan-minsang itinataas ang lollipop at dinidilaan
-function lollipop(p){const L=p.loli;if(!L)return;const t=performance.now(),u=(t%4200)/4200,
+// Idoy: taas ng bote, tatlong lagok, baba, saka "Aaah!"
+function tagay(p){const L=p.loli,t=performance.now(),S=5200,u=(t%S)/S,libre=state!='over'&&state!='end'&&p.swing<=0&&p.prep<.25,
+ w=libre?ease(Math.max(0,Math.min(1,u/.16,(.76-u)/.14))):0,g=Math.max(0,Math.min(1,(u-.18)/.44)),lagok=g>0&&g<1?Math.pow(Math.sin(g*Math.PI*3),2):0,aah=libre&&u>.78&&u<.94,
+ sh=p.arms[0].sh,el=p.arms[0].el,hand=p.arms[0].hand,V=(x,y,z)=>new THREE.Vector3(x,y,z);
+ // anggulo ng bote: lalong tumataas habang nauubos ang lagok
+ const a=.12+g*.6+lagok*.08,dir=V(0,-Math.sin(a),Math.cos(a)),bibig=V(0,.865,-.2),puwit=bibig.clone().addScaledVector(dir,-.215);
+ if(w>0){const v=puwit.clone().sub(sh.position),d=Math.max(.1,Math.min(.648,v.length())),e=Math.acos(Math.max(-1,Math.min(1,(d*d-.09-.1225)/(2*.3*.35)))),b=Math.atan2(.35*Math.sin(e),.3+.35*Math.cos(e));
+  sh.quaternion.slerp(new THREE.Quaternion().setFromUnitVectors(V(0,-Math.cos(b),-Math.sin(b)),v.normalize()),w);el.rotation.x+=(e-el.rotation.x)*w}
+ p.updateMatrixWorld(true);L.position.copy(p.torso.worldToLocal(hand.localToWorld(V(0,-.07,0)))).lerp(puwit,w);
+ L.quaternion.setFromUnitVectors(V(0,1,0),V(0,1,-.1).normalize().lerp(dir,w).normalize());
+ // tuba: nababawasan bawat lagok, umaalon, at may bulang umaakyat
+ const ikot=Math.floor(t/S)%4,antas=.13-(ikot+ (libre?g:0))*.022,alon=Math.sin(t*.012)*(.04+w*.14);
+ p.likido.scale.y=antas;p.bula.position.y=-.06+antas;p.bula.rotation.set(alon-w*a*.6,0,Math.cos(t*.009)*(.04+w*.1));p.sonLeeg.visible=w>.92&&lagok>.15;
+ p.bulbol.forEach((m,i)=>{const q=(t*.0011+i*.27)%1;m.visible=lagok>.1||w<.1&&i<2;m.position.set(Math.sin(i*2.1+q*6)*.022,-.055+q*antas,Math.cos(i*2.1+q*6)*.022);m.scale.setScalar(.6+q*.7)});
+ p.lalamunan.position.y=.69+lagok*.035;p.lalamunan.position.z=-.085-lagok*.018;
+ if(w<.5&&!aah){const s=Math.sin(t*.0017),sinok=(t%2700)<130?1:0;p.head.rotation.z+=s*.16;p.torso.rotation.z+=Math.sin(t*.0017-.6)*.07;p.hips.position.x+=s*.035;p.head.rotation.x+=sinok*.16;p.torso.position.y=.08+sinok*.025}else p.torso.position.y=.08;
+ if(w>.5){p.head.rotation.set(.16+g*.22+lagok*.07,0,0);p.torso.rotation.x+=g*.1*w}else if(aah){p.head.rotation.set(-.14,Math.sin(t*.02)*.14,0);p.torso.rotation.x-=.08}
+ const ako=state=='menu'&&p===me;if(ako&&aah&&!p.nagaah)talk(pickMe,'Aaah!');else if(!aah&&p.nagaah)$('say').hidden=true;p.nagaah=aah&&ako}
+function lollipop(p){if(p.likido)return tagay(p);const L=p.loli;if(!L)return;const t=performance.now(),u=(t%4200)/4200,
  w=state!='over'&&state!='end'&&p.swing<=0&&p.prep<.25?ease(Math.max(0,Math.min(1,u/.14,(.62-u)/.14))):0,sh=p.arms[0].sh,el=p.arms[0].el;
  if(w>0){const v=new THREE.Vector3(-.075,.63,-.31).sub(sh.position),d=Math.max(.1,Math.min(.64,v.length())),
   e=Math.acos(Math.max(-1,Math.min(1,(d*d-.09-.1225)/(2*.3*.35)))),a=Math.atan2(.35*Math.sin(e),.3+.35*Math.cos(e));
   sh.quaternion.slerp(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,-Math.cos(a),-Math.sin(a)),v.normalize()),w);el.rotation.x+=(e-el.rotation.x)*w}
  p.updateMatrixWorld(true);L.position.copy(p.torso.worldToLocal(p.arms[0].hand.localToWorld(new THREE.Vector3(0,-.07,0))));
  L.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(.5*w,1,-.35+.7*w).normalize());
- const dila=w>.9;p.dila.visible=dila;if(dila){const k=(Math.sin(t*.016)+1)/2;p.dila.position.set(0,.048+k*.028,-.195-k*.022);p.head.rotation.set(-.08+k*.1,0,.08)}}
+ const dila=w>.9;if(!p.dila){if(dila)p.head.rotation.set(.32,0,0);return}p.dila.visible=dila;if(dila){const k=(Math.sin(t*.016)+1)/2;p.dila.position.set(0,.048+k*.028,-.195-k*.022);p.head.rotation.set(-.08+k*.1,0,.08)}}
 // Dodong Giling: paikot na giling ng balakang, steady ang paa at kontra ang dibdib
 function giling(p){p.hips.rotation.set(0,0,0);if(p.tag!='shades'||!(state=='menu'||(state=='over'&&p.mood>0)))return;
  const a=performance.now()*.0075,s=Math.sin(a),c=Math.cos(a),hx=s*.13,hz=c*.1;
@@ -759,7 +882,7 @@ function pok(f){if(!ac||mute)return;const o=ac.createOscillator(),a=ac.createGai
 const v=new THREE.Vector3(),score={1:0,'-1':0};
 let state='menu',server=1,last=1,hits=0,bounces=0,wait=0,shot='drive',mx=0,target=new THREE.Vector2(1.5,6.9);
 const say=t=>$('msg').textContent=t;
-function hud(){$('score').innerHTML=`${score[1]}<small>${CH[pickMe][0].replace('Aling ','').split(' ')[0]}${server==1?' ●':''}</small>:<small>${server==-1?'● ':''}${CH[pickAi][0].replace('Aling ','').split(' ')[0]}</small>${score[-1]}`}
+function hud(){$('score').innerHTML=`${score[1]}<small>${CH[pickMe][0].replace(/^(Aling|Manong|Cong\.) /,'').split(' ')[0]}${server==1?' ●':''}</small>:<small>${server==-1?'● ':''}${CH[pickAi][0].replace(/^(Aling|Manong|Cong\.) /,'').split(' ')[0]}</small>${score[-1]}`}
 function setup(){hush();
  state='serve';me.rotation.y=0;bounces=hits=0;me.ct=ai.ct=0;me.swing=ai.swing=me.prep=ai.prep=0;
  const sx=(score[server]%2?-1.5:1.5)*server;
@@ -787,7 +910,7 @@ function hit(side,p){
  ipadala({t:'hit',s:side,k:p.kind,b:ball.position.toArray()});
  const name=p.kind.toUpperCase()+'!';state='rally';last=side;hits++;bounces=0;p.swing=1;launch(tx,tz,T);pok(520+Math.random()*80);say(name)}
 // kantyawan
-const LINYA=['Gusto mo ng kulangot shot?','Walang sakit ’yan, parang kagat lang ng langgam!','Nasa kulambo ka pa yata, gising!','Kumintab ang noo ko sa galing!','Makati ba? Ganyan talaga ’pag talo!','Naamoy mo ba ang pagkatalo mo?','Dalawa kayong tinalo ko!','Singhot muna bago iyak!','Pinagpawisan ka na? Ako basang-basa na!','Pati bangaw ko pumapalakpak!','Ikakalat ko sa buong barangay na talo ka!','Pasmado man, panalo pa rin!','Langib lang ’to, ikaw durog!','Naghilamos ka ba? Hindi mo nakita ang bola!','Tikman mo ang siko ko!','Apo, umuwi ka na at magpraktis!','Bago ka bumawi, sabayan mo muna ang giling ko!','Isang dink para kay Maria, isa para kay Clara!','Yehey! Ako panalo, bleh!'];
+const LINYA=['Gusto mo ng kulangot shot?','Walang sakit ’yan, parang kagat lang ng langgam!','Nasa kulambo ka pa yata, gising!','Kumintab ang noo ko sa galing!','Makati ba? Ganyan talaga ’pag talo!','Naamoy mo ba ang pagkatalo mo?','Dalawa kayong tinalo ko!','Singhot muna bago iyak!','Pinagpawisan ka na? Ako basang-basa na!','Pati bangaw ko pumapalakpak!','Ikakalat ko sa buong barangay na talo ka!','Pasmado man, panalo pa rin!','Langib lang ’to, ikaw durog!','Naghilamos ka ba? Hindi mo nakita ang bola!','Tikman mo ang siko ko!','Apo, umuwi ka na at magpraktis!','Bago ka bumawi, sabayan mo muna ang giling ko!','Isang dink para kay Maria, isa para kay Clara!','Yehey! Ako panalo, bleh!','Daog ako, pre!','Aprubado! Puntos ko na \'yan!'];
 const SAGOT=['Ulitin natin, hindi ako nakatingin!','May bato sa court, sigurado ako!','Pinagbigyan lang kita!','Madulas ang paddle ko!','Gutom lang ako, teka!','Nasilaw ako sa ilaw!','Out ’yon! Out!','Sa susunod, seseryosohin na kita!','Practice pa lang ’yan, ’di ba?','Huwag kang masyadong masaya!','Kinagat ako ng lamok!','Ang ingay kasi ng manonood!','Tsamba lang ’yan!','Hoy, may daya!','Mainit kasi, teka lang!','Nadulas ako, promise!','Isa pa, humanda ka!','Ang hangin kasi!'];
 const MORE=[
 'Dumikit ba sa paddle mo? Sorry ha!|Ilong ko pa lang, lamang na!|Bilog-bilog muna bago serve!|Huwag kang lalapit, may pasalubong ako!',
@@ -808,7 +931,9 @@ const MORE=[
 'Noong panahon namin, mas magaling ang bata!|Nasaan ang salamin ko? Ay, panalo pala!|Rayuma lang ang kalaban ko, hindi ikaw!|Magmano ka muna bago mag-serve!',
 'Kembot muna bago puntos!|Ang tigas ng katawan mo, kaya ka talo!|Music please, champion ang sasayaw!|Umikot ang bola, umikot din ako!',
 'Isusulat ko sa tula ang pagkatalo mo!|Panulat ko magaan, smash ko mabigat!|Huwag kang titig, baka ma-rizz ka!|Sa talino at palo, lamang ako!',
-'Bawal umiyak, ha! Laro lang!|Isusumbong kita kay Nanay ko!|Belat! Hindi mo naabot!|Akin na \u2019yang puntos, akin lang!'];
+'Bawal umiyak, ha! Laro lang!|Isusumbong kita kay Nanay ko!|Belat! Hindi mo naabot!|Akin na \u2019yang puntos, akin lang!',
+'Pirdi ka na liwat!|Tagay anay, ayaw pag-awil!|Hain an imo kusog?|Sige pa, diri pa ako kapoy!',
+'May budget ang smash ko!|Huwag mo nang itanong ang laman ng maleta!|Pag-aaralan natin ang reklamo mo!|Iboto mo ako, tuturuan kitang mag-dink!'];
 const MORE2=[
 'Malagkit ang depensa ko, ano?|Kulangot lang ang hindi bumibitaw, pati ako!|Sininga ko lang ’yang tira mo!|Berde ang kulay ng tagumpay!|Panyo muna bago rematch!',
 'Snip, putol ang winning streak mo!|Hindi na ako takot, kahit sa serve mo!|Si Nanay lang ang kinatatakutan ko!|Lumaki na ako, lumiit ang pag-asa mo!|Naka-shorts na ako, malaya na!',
@@ -828,7 +953,9 @@ const MORE2=[
 'Apo, bagal mo pa sa pagong ko!|Lola mo lang ako, champion pa!|Pustiso ko muna, nalaglag sa tuwa!|Sa edad kong ito, tumatalon pa!|Ipagluluto kita ng lugaw, pang-aliw!',
 'Hindi ako pawis, kumikinang lang!|Nahilo ka ba sa balakang ko?|Isang giling, isang puntos!|Sumayaw ka na lang, baka doon ka manalo!|Shades on, talo ka na!',
 'Paumanhin, may tatlo akong tagahanga!|Magsanay ka muna, kaibigan!|Edukasyon sa dink, kailangan mo!|Ang pogi points, kasama sa score!|Isang kindat, isang puntos!',
-'Isa pa! Isa pa! Gusto ko pa!|Ayaw ko na \u2019pag talo ako, ha!|Penge munang kendi bago serve!|Ako taya? Hindi, ikaw taya!|Very good ako sabi ni Teacher!'];
+'Isa pa! Isa pa! Gusto ko pa!|Ayaw ko na \u2019pag talo ako, ha!|Penge munang kendi bago serve!|Ako taya? Hindi, ikaw taya!|Very good ako sabi ni Teacher!',
+'Maupay nga pirdi ha imo!|Balik ka la buwas!|Kulang ka pa hin praktis!|Ayaw gad pag-inisog!|Salamat ha puntos, sangkay!',
+'May komite para sa pagkatalo mo!|Ribbon cutting muna bago serve!|No comment, basta lamang ako!|May tarpaulin na ang puntos ko!|Wala akong naaalala na out \'yon!'];
 const bags={};
 function pick1(key,list){let b=bags[key];if(!b||!b.length)b=bags[key]=list.map(x=>[Math.random(),x]).sort((a,c)=>a[0]-c[0]).map(x=>x[1]);return b.pop()}
 let t2;
@@ -902,7 +1029,7 @@ document.querySelectorAll('#bar button').forEach(b=>b.onclick=()=>pick(b.dataset
 onkeydown=e=>{keys[e.key]=1;if(e.key==' '){e.preventDefault();tap()}const s={1:'drive',2:'lob',3:'dink'}[e.key];if(s)pick(s)};
 onkeyup=e=>keys[e.key]=0;
 const list=$('list');
-const BIO=['Laging may pasobra sa ilong.','Matapang, pero takot sa karayom.','Hindi natutulog nang walang kulambo.','Makintab ang ulo, makintab ang serve.','Kamot muna bago palo.','Mabaho ang diskarte.','Dalawa ang nakikitang bola.','Singhot bago smash.','Pawis pa lang, panalo na.','May sariling fan club na langaw.','Alam ang score pati buhay mo.','Nanginginig pero tumatama.','Kumikinang, pati ang langib.','Paggising, laro agad.','Siko ang unang sandata.','Lola na, pero walang awa sa dink.','Kembot sa kaliwa, puntos sa kanan!','Isang dink para kay Maria, isa para kay Clara!','Matanda na ako, pero may baon pa rin!'];
+const BIO=['Laging may pasobra sa ilong.','Matapang, pero takot sa karayom.','Hindi natutulog nang walang kulambo.','Makintab ang ulo, makintab ang serve.','Kamot muna bago palo.','Mabaho ang diskarte.','Dalawa ang nakikitang bola.','Singhot bago smash.','Pawis pa lang, panalo na.','May sariling fan club na langaw.','Alam ang score pati buhay mo.','Nanginginig pero tumatama.','Kumikinang, pati ang langib.','Paggising, laro agad.','Siko ang unang sandata.','Lola na, pero walang awa sa dink.','Kembot sa kaliwa, puntos sa kanan!','Isang dink para kay Maria, isa para kay Clara!','Matanda na ako, pero may baon pa rin!','Maupay! Tagay anay, dayon mulay!','Para sa bayan... at sa maleta.'];
 CH.forEach((c,i)=>{const b=document.createElement('button'),t=document.createElement('canvas'),x=t.getContext('2d');t.width=t.height=104;
  x.drawImage(faceCanvas(c),652,140,232,232,0,0,104,104);
  if(c[4]!='panot'){x.fillStyle='#'+c[3].toString(16).padStart(6,'0');x.beginPath();x.ellipse(52,-6,64,26,0,0,7);x.fill()}
@@ -1005,7 +1132,7 @@ renderer.setAnimationLoop(now=>{
   if(d)me.next=n;else if(me.demo){me.kind=me.next;me.swing=1}me.demo=d}else me.demo=false;if(state=='home'){const a=Math.sin(now*.00015)*.55;cam.position.set(Math.sin(a)*13,4.6,Math.cos(a)*13);cam.lookAt(0,.8,0);
   const t=(now%2400)/2400,u=t<.5?t*2:2-t*2;ball.position.set(-1+2.2*u,1+Math.sin(u*Math.PI)*1.8,3.6-6.4*u);
   if(Math.abs(u-.03)<.02)me.swing=me.swing||1;if(Math.abs(u-.97)<.02)ai.swing=ai.swing||1}
- animate(me,1,dt,now);animate(ai,-1,dt,now);effects(me,now);sync(dt,now);kurap(me,now);kurap(ai,now);live.forEach(fn=>fn(now));bolaFx(now);bula();moveFans(now);effects(ai,now);
+ animate(me,1,dt,now);animate(ai,-1,dt,now);effects(me,now);sync(dt,now);kurap(me,now);kurap(ai,now);live.forEach(fn=>fn(now));bolaFx(now);bula();moveFans(now);mgaGalon();mgaMaleta();effects(ai,now);
  for(let i=7;i>0;i--)trail[i].position.copy(trail[i-1].position);
  trail[0].position.copy(ball.position);
  ring.visible=state=='rally'&&!bounces;
