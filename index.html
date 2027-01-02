@@ -120,7 +120,7 @@ button:focus-visible{outline:3px solid #fff}
 <p id="insthelp" class="info" hidden></p>
 <button id="dev">About the Developer</button>
 <p id="devinfo" class="info" hidden><b>Daryl Gilo</b><br>BS Information Technology<br>Capul N. Samar</p>
-<p id="help" hidden>I-drag o arrow keys para gumalaw. Kusang papalo kapag abot mo ang bola. Kusang pinipili ang drive, lob o dink. Mag-tap o Space para mag-serve. Unahan sa 11, lamang ng 2.</p></div>
+<p id="help" hidden>I-drag nang dahan-dahan para gumalaw. Mag-swipe nang mabilis pataas para pumalo: ang direksyon ng swipe ang punta ng bola, at ang bilis ang lakas. Mahina ay dink, katamtaman ay lob, malakas ay drive. Mag-swipe rin para mag-serve. Sa computer, arrow keys at Space. Unahan sa 11, lamang ng 2.</p></div>
 </div>
 <div id="say" aria-live="polite" hidden></div>
 <button id="hb" hidden>Home</button>
@@ -884,12 +884,12 @@ let state='menu',server=1,last=1,hits=0,bounces=0,wait=0,shot='drive',mx=0,targe
 const say=t=>$('msg').textContent=t;
 function hud(){$('score').innerHTML=`${score[1]}<small>${CH[pickMe][0].replace(/^(Aling|Manong|Cong\.) /,'').split(' ')[0]}${server==1?' ●':''}</small>:<small>${server==-1?'● ':''}${CH[pickAi][0].replace(/^(Aling|Manong|Cong\.) /,'').split(' ')[0]}</small>${score[-1]}`}
 function setup(){hush();
- state='serve';me.rotation.y=0;bounces=hits=0;me.ct=ai.ct=0;me.swing=ai.swing=me.prep=ai.prep=0;
+ state='serve';tira[1]=tira[-1]=null;me.rotation.y=0;bounces=hits=0;me.ct=ai.ct=0;me.swing=ai.swing=me.prep=ai.prep=0;
  const sx=(score[server]%2?-1.5:1.5)*server;
  me.position.set(server==1?sx:-sx,0,6.9);ai.position.set(server==-1?sx:-sx,0,-6.9);
  target.set(me.position.x,me.position.z);
  ball.position.set(sx,.9,server*6.6);v.set(0,0,0);wait=1.2;
- say(server==1?'Ikaw ang serve. Mag-tap o Space.':'Serve ni '+CH[pickAi][0]+'…');hud()}
+ say(server==1?'Ikaw ang serve. Mag-swipe pataas.':'Serve ni '+CH[pickAi][0]+'…');hud()}
 function launch(tx,tz,T){
  const p=ball.position;let n=0;
  for(;;){v.set((tx-p.x)/T,(R-p.y+G*T*T/2)/T,(tz-p.z)/T);
@@ -904,6 +904,11 @@ function hit(side,p){
   if(side==1||net)tx=Math.max(-2.6,Math.min(2.6,(side==1?mx:mx2)*2.6+(x-p.position.x)*1.2+(Math.random()-.5)*.6));
   else{tx=(me.position.x>0?-1:1)*Math.random()*2.6;if(Math.random()<[.28,.1,.02][lvl]){tx*=1.6;tz*=1.2}}
  }
+ const sw=(side==1||net)&&tira[side];
+ if(sw){tira[side]=null;const layo=Math.abs(ball.position.z);
+  if(state=='serve'){tz=-side*(2.4+sw.p*4.5);tx=-Math.sign(x)*1.5+side*sw.a*3;T=1.3-.35*sw.p}
+  else{const k=sw.p<.3?'dink':sw.p<.62?'lob':'drive',lalim=1.2+sw.p*5.75;p.next=k;tz=-side*lalim;
+   tx=Math.max(-3.8,Math.min(3.8,x+side*sw.a*(layo+lalim)*.8));T=k=='dink'?.95:k=='lob'?1.45:.95-.4*sw.p}}
  if(side==-1&&!net&&state!='serve')T*=[1.22,1,.88][lvl];
  p.kind=state=='serve'?'drive':p.next;(side==1?ai:me).next=Math.abs(p.position.z)<3.5?(Math.random()<.4?'lob':'drive'):['drive','drive','dink','lob'][Math.random()*4|0];
  p.contact=ball.position.clone();p.ct=1;putok(ball.position);
@@ -991,6 +996,7 @@ const inside=(x,z)=>Math.abs(x)<=3.1&&Math.abs(z)<=6.75;
 function landing(){const t=(v.y+Math.sqrt(Math.max(0,v.y*v.y+2*G*(ball.position.y-R))))/G;
  return[ball.position.x+v.x*t,ball.position.z+v.z*t,t]}
 function tryHit(side,p){
+ if((side==1||net)&&!(tira[side]&&performance.now()-tira[side].t<1200))return;
  const b=ball.position;
  if(last==side||b.z*side<0||b.y>2.3||Math.hypot(b.x-p.position.x,b.z-p.position.z)>1.15)return;
  if(!bounces){ // two-bounce rule, kitchen, at out balls: hintayin
@@ -1018,15 +1024,29 @@ function tap(){
  if(bisita()){ipadala({t:'tap'});return}
  if(state=='end'){score[1]=score[-1]=0;server=1;setup()}
  else if(state=='serve'&&server==1&&wait<.9){ball.sx=ball.position.x;hit(1,me)}}
-let drag;
-renderer.domElement.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY}};
-onpointermove=e=>{if(!drag||state=='serve'||state=='menu'||state=='home')return;const k=11/Math.min(innerWidth,600);
- target.x+=(e.clientX-drag.x)*k;target.y+=(e.clientY-drag.y)*k*1.4;drag.x=e.clientX;drag.y=e.clientY};
-onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<12)tap();drag=null};
-onpointercancel=()=>drag=null;
+const tira={1:null,'-1':null},daliri=new Map();
+const laro=()=>state=='serve'||state=='rally'||state=='over';
+function palo(a,p){if(bisita()){ipadala({t:'swipe',a,p});return}
+ tira[1]={a,p,t:performance.now()};if(state=='serve'&&server==1)tap()}
+renderer.domElement.onpointerdown=e=>daliri.set(e.pointerId,{x:e.clientX,y:e.clientY,tx:target.x,ty:target.y,bakas:[[e.clientX,e.clientY,e.timeStamp]]});
+onpointermove=e=>{const d=daliri.get(e.pointerId);if(!d)return;d.bakas.push([e.clientX,e.clientY,e.timeStamp]);
+ if(laro()&&state!='serve'){const k=11/Math.min(innerWidth,600);target.x+=(e.clientX-d.x)*k;target.y+=(e.clientY-d.y)*k*1.4}
+ d.x=e.clientX;d.y=e.clientY;
+ const t=d.bakas.filter(q=>e.timeStamp-q[2]<180);if(laro()&&t.length>1&&t[0][1]-e.clientY>25)iguhit(t,'#ffffff',false)};
+// bakas ng swipe sa screen: guhit habang nagsa-swipe, palaso na may lakas pagbitaw
+const NS='http://www.w3.org/2000/svg',bakasSvg=document.createElementNS(NS,'svg');bakasSvg.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;display:none';document.body.append(bakasSvg);let bakasT;
+function iguhit(pts,kulay,dulo,salita){const[a,b]=[pts[pts.length-2],pts[pts.length-1]],an=Math.atan2(b[1]-a[1],b[0]-a[0]),ulo=k=>(b[0]-26*Math.cos(an+k))+','+(b[1]-26*Math.sin(an+k)),linya=pts.map(q=>q[0]+','+q[1]).join(' ');
+ bakasSvg.innerHTML='<g fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="'+linya+'" stroke="#1b1740" stroke-width="7"/><polyline points="'+linya+'" stroke="'+kulay+'" stroke-width="4"/></g>'+(dulo?'<polygon points="'+b[0]+','+b[1]+' '+ulo(.5)+' '+ulo(-.5)+'" fill="'+kulay+'" stroke="#1b1740" stroke-width="3"/><text x="'+b[0]+'" y="'+(b[1]-16)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" stroke="#1b1740" stroke-width="3" paint-order="stroke">'+salita+'</text>':'');
+ clearTimeout(bakasT);bakasT=setTimeout(()=>bakasSvg.innerHTML='',dulo?450:150)}
+onpointerup=e=>{const d=daliri.get(e.pointerId);if(!d)return;daliri.delete(e.pointerId);
+ // huling 180ms ng galaw ang sinusukat para sa lakas at direksyon
+ const b=d.bakas.find(q=>e.timeStamp-q[2]<180)||d.bakas[d.bakas.length-1],dx=e.clientX-b[0],dy=e.clientY-b[1],ms=Math.max(30,e.timeStamp-b[2]),bilis=Math.hypot(dx,dy)/ms;
+ if(laro()&&-dy>35&&bilis>.45){target.x=d.tx;target.y=d.ty;const lk=Math.max(0,Math.min(1,(bilis-.45)/2.4));iguhit([[b[0],b[1]],[e.clientX,e.clientY]],lk<.3?'#4dd0e1':lk<.62?'#e6ff3d':'#ff6b4a',true,(lk<.3?'Dink ':lk<.62?'Lob ':'Drive ')+Math.round(lk*100)+'%');palo(Math.max(-1.2,Math.min(1.2,dx/-dy)),Math.max(0,Math.min(1,(bilis-.45)/2.4)))}
+ else if(Math.hypot(e.clientX-d.bakas[0][0],e.clientY-d.bakas[0][1])<12&&state=='end')tap()};
+onpointercancel=e=>daliri.delete(e.pointerId);
 function pick(s){shot=s;document.querySelectorAll('#bar button').forEach(b=>b.classList.toggle('on',b.dataset.s==s))}
 document.querySelectorAll('#bar button').forEach(b=>b.onclick=()=>pick(b.dataset.s));
-onkeydown=e=>{keys[e.key]=1;if(e.key==' '){e.preventDefault();tap()}const s={1:'drive',2:'lob',3:'dink'}[e.key];if(s)pick(s)};
+onkeydown=e=>{keys[e.key]=1;if(e.key==' '){e.preventDefault();if(state=='end')tap();else if(laro())palo(((keys.ArrowRight||keys.d||0)-(keys.ArrowLeft||keys.a||0))*.35,.6)}const s={1:'drive',2:'lob',3:'dink'}[e.key];if(s)pick(s)};
 onkeyup=e=>keys[e.key]=0;
 const list=$('list');
 const BIO=['Laging may pasobra sa ilong.','Matapang, pero takot sa karayom.','Hindi natutulog nang walang kulambo.','Makintab ang ulo, makintab ang serve.','Kamot muna bago palo.','Mabaho ang diskarte.','Dalawa ang nakikitang bola.','Singhot bago smash.','Pawis pa lang, panalo na.','May sariling fan club na langaw.','Alam ang score pati buhay mo.','Nanginginig pero tumatama.','Kumikinang, pati ang langib.','Paggising, laro agad.','Siko ang unang sandata.','Lola na, pero walang awa sa dink.','Kembot sa kaliwa, puntos sa kanan!','Isang dink para kay Maria, isa para kay Clara!','Matanda na ako, pero may baon pa rin!','Maupay! Tagay anay, dayon mulay!','Para sa bayan... at sa maleta.'];
@@ -1059,6 +1079,7 @@ function umpisa(kalaban){pickAi=kalaban;build();score[1]=score[-1]=0;server=1;$(
 function tanggap(m){if(!net)return;
  if(net.host){
   if(m.t=='hello'){umpisa(m.ch);setup();view();ipadala({t:'start',ch:pickMe,env})}
+  else if(m.t=='swipe'){tira[-1]={a:m.a,p:m.p,t:performance.now()};if(state=='serve'&&server==-1&&wait<.9){ball.sx=ball.position.x;hit(-1,ai)}}
   else if(m.t=='move'){rx=Math.max(-4,Math.min(4,-m.x));rz=Math.max(-8,Math.min(-.6,-m.z))}
   else if(m.t=='tap'){if(state=='end')tap();else if(state=='serve'&&server==-1&&wait<.9){ball.sx=ball.position.x;hit(-1,ai)}}
   return}
@@ -1076,7 +1097,7 @@ function sync(dt,now){if(!net||!net.c||!net.c.open)return;
   state=m.st}
  score[1]=m.b;score[-1]=m.a;server=-m.sv;last=-m.l;bounces=m.n;v.set(-m.v[0],m.v[1],-m.v[2]);
  ball.position.lerp(new THREE.Vector3(-m.bl[0],m.bl[1],-m.bl[2]),k);ai.position.x+=(-m.h[0]-ai.position.x)*k;ai.position.z+=(-m.h[1]-ai.position.z)*k;
- if(bago){hud();if(state=='serve')say(server==1?'Ikaw ang serve. Mag-tap.':'Serve ng kalaban…');if(state=='end')say((score[1]>score[-1]?'Panalo ka! ':'Talo ka.')+' Mag-tap para umulit.')}}
+ if(bago){hud();if(state=='serve')say(server==1?'Ikaw ang serve. Mag-swipe pataas.':'Serve ng kalaban…');if(state=='end')say((score[1]>score[-1]?'Panalo ka! ':'Talo ka.')+' Mag-tap para umulit.')}}
 let lvl=1;[...$('lvl').children].forEach((b,i,all)=>b.onclick=()=>{lvl=i;[...$('lvl').children].forEach((x,j)=>x.classList.toggle('on',j==i))});
 [...$('tabs').children].forEach((b,i)=>b.onclick=()=>{[...$('tabs').children].forEach((x,j)=>x.classList.toggle('on',j==i));document.querySelectorAll('.pane').forEach((p,j)=>p.hidden=j!=i)});
 const lipat=d=>{const i=(pickMe+d+CH.length)%CH.length;choose(i,!!CH[i][6]);list.children[i].scrollIntoView({block:'nearest',inline:'center'})};
